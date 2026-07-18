@@ -67,7 +67,7 @@ body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index
 .ctl button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
 
 /* ---- terminal furniture ---- */
-.banner { color:var(--accent); text-shadow:var(--glow); white-space:pre; font-size:.72rem; line-height:1.25; overflow-x:auto; margin:0 0 .5rem; }
+.banner { color:var(--accent); text-shadow:var(--glow); white-space:pre; font-family:inherit; font-size:.72rem; line-height:1.25; overflow-x:auto; margin:0 0 .5rem; background:none; border:none; padding:0; }
 .motd { border:1px solid var(--rule); padding:.8rem 1.1rem; color:var(--dim); margin:1.2rem 0 2rem; }
 .motd b { color:var(--ink); font-weight:400; }
 .prompt { color:var(--dim); margin:1.6rem 0 .4rem; }
