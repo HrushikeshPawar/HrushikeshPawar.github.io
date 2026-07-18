@@ -7,6 +7,17 @@
     <button id="crtToggle" type="button" aria-pressed="false">crt: off</button>
   </div>
   <div class="wrap">
+    {{ if not .IsHome }}
+    <nav class="topnav" aria-label="Site navigation">
+      <span class="dim">$ cd</span>
+      <a href="/">~/</a>
+      {{ $cur := . }}
+      {{ range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if or ($cur.IsMenuCurrent "main" .) ($cur.HasMenuCurrent "main" .) }} class="here" aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+      <a href="/index.xml">feed.xml</a>
+    </nav>
+    {{ end }}
     {{ block "main" . }}{{ end }}
     <footer class="sitefoot">
       <span>{{ site.Params.motif }}</span>
