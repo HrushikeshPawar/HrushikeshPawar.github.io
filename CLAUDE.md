@@ -41,12 +41,19 @@ The blog's entire value proposition is human-authored depth. LLM-authored prose 
 
 If asked to write article content, point to this section and offer critique or verification instead. This boundary is the owner's own pre-commitment.
 
-## 4. Current state (as of 2026-07-18)
+## 4. Current state (as of 2026-07-19)
 
-- **Exists:** `blog-launch-plan.md` (master plan, FROZEN), `A1-research-kit.md`(bounded reading syllabus for article 1).
-- **Does not exist yet:** Hugo site, the public deploy (push + Pages verification pending),`notes/` directory (ledger, backlog), experiment protocol doc, judge recruitment message.
+- **Exists:** `blog-launch-plan.md` (master plan, FROZEN), `notes/A1-research-kit.md`.
+- **DEPLOYED 2026-07-19:** Hugo site live at https://hrushikeshpawar.github.io (repo
+  `HrushikeshPawar/HrushikeshPawar.github.io`, GitHub Actions → Pages, Hugo 0.164
+  new template system). Theme: **Amber Phosphor terminal** — Monaspace Neon (self-hosted,
+  OFL), amber-on-dark CRT with site-wide Full-CRT toggle (404 boots into it), light
+  "teletype paper" theme, MathJax passthrough, mermaid render hook, TOC, print styles,
+  RSS. Theme is FROZEN as-built (§5/§6). Design primary source + decision record:
+  `notes/theme/blog-design-grill.html` (round-4 prototype, chosen via 4-round grill).
+- **Does not exist yet:** `notes/b2-bun-ledger.md`, `notes/backlog.md`,
+  `experiments/a1-imitation-pilot/` (protocol doc), judge recruitment message.
 - **Plan freeze:** no edits to `blog-launch-plan.md` until two articles have shipped. Deltas and new ideas go to `notes/backlog.md`.
-- **Deadline in force:** site publicly deployed within a 4-hour setup cap, weekend of 2026-07-18/19.
 
 ## 5. Decision log (with rationale, so future sessions don't relitigate)
 
