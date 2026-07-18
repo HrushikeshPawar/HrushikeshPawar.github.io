@@ -10,7 +10,7 @@
 {{ $essays := where site.RegularPages "Section" "essays" }}
 <div class="motd">last build: {{ now.Format "2006-01-02" }} · <b>{{ len $essays }} essays queued</b> · motif: {{ site.Params.motif }}</div>
 
-<p class="prompt"><span class="u">hrushikesh@site</span>:~$ <span class="cmd">whoami --long</span></p>
+<p class="prompt"><span class="u">hrushikesh@site</span>:~$ <span class="cmd">whoami</span></p>
 <p class="maxw">{{ site.Params.about }}</p>
 
 <p class="prompt"><span class="u">hrushikesh@site</span>:~$ <span class="cmd">ls</span></p>
