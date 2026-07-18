@@ -1,0 +1,25 @@
+{{ define "kind" }}essay{{ end }}
+{{ define "main" }}
+<p class="crumb"><span class="u">hrushikesh@site</span>:~$ cat <a href="{{ .Parent.RelPermalink }}">essays/</a>{{ .File.ContentBaseName }}.md</p>
+<article>
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.subtitle }}<p class="sub">{{ . }}</p>{{ end }}
+  <div class="ameta">
+    <b>[{{ .Params.status }}]</b> · {{ .Date.Format "2006-01" }}
+    {{ with .Params.cap }} · ≤{{ . }} words{{ end }}
+    {{ with .Params.track }} · track {{ . }}{{ end }}
+    {{ with .Params.artifact }} · artifact: {{ . }}{{ end }}
+  </div>
+  {{ if and (.Param "toc" | default true) (.TableOfContents | plainify | strings.TrimSpace) }}
+  <div class="toc">
+    <div class="tt"># contents</div>
+    {{ .TableOfContents }}
+  </div>
+  {{ end }}
+  {{ .Content }}
+  <div class="foot">
+    <a href="{{ .Parent.RelPermalink }}">← essays/</a>
+    {{ with site.Params.github }} · code + data: <a href="{{ . }}">github.com/HrushikeshPawar</a>{{ end }}
+  </div>
+</article>
+{{ end }}

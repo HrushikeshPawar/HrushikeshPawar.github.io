@@ -1,0 +1,11 @@
+{{ define "kind" }}404{{ end }}
+{{ define "main" }}
+<p class="prompt"><span class="u">hrushikesh@site</span>:~$ <span class="cmd">cat requested/path</span></p>
+<p>cat: requested/path: No such file or directory <span class="st">[404]</span></p>
+<p class="prompt"><span class="u">hrushikesh@site</span>:~$ <span class="cmd">ls</span></p>
+<nav class="ls">
+  <a href="/">~/</a>
+  {{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+</nav>
+<p class="prompt"><span class="u">hrushikesh@site</span>:~$ <span class="cursor"></span></p>
+{{ end }}

@@ -1,0 +1,8 @@
+{{ define "kind" }}page{{ end }}
+{{ define "main" }}
+<p class="crumb"><span class="u">hrushikesh@site</span>:~$ cat <a href="/">~/</a>{{ .File.BaseFileName }}.md</p>
+<article>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</article>
+{{ end }}

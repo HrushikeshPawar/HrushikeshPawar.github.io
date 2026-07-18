@@ -1,0 +1,14 @@
+{{ define "kind" }}section{{ end }}
+{{ define "main" }}
+<p class="crumb"><span class="u">hrushikesh@site</span>:~$ ls <a href="/">~/</a>{{ .Section }}/ --long</p>
+<h1 class="pagetitle">{{ .Title }}</h1>
+{{ .Content }}
+{{ range .Pages.ByWeight }}
+<div class="rec">
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="st">[{{ .Params.status }}]</span></h2>
+  {{ with .Params.subtitle }}<p class="sub">{{ . }}</p>{{ end }}
+  <p class="claim"><b>claim:</b> {{ .Params.claim }}</p>
+  <p class="kv">track: {{ .Params.track }} · cap: {{ .Params.cap }} words · artifact: {{ .Params.artifact }}</p>
+</div>
+{{ end }}
+{{ end }}

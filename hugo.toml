@@ -1,0 +1,44 @@
+baseURL = "https://hrushikeshpawar.github.io/"
+locale = "en-US"
+timeZone = "Asia/Kolkata"
+title = "Hrushikesh Pawar"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  tagline = "Technical essays on learning systems, code intelligence, and evaluation."
+  motif = "models · systems · evidence"
+  about = "I build production AI systems. This is where I reconstruct the theory behind them, test claims about coding agents and migrations, and publish the derivations, experiments, and failures."
+  author = "Hrushikesh Pawar"
+  github = "https://github.com/HrushikeshPawar"
+
+[menus]
+  [[menus.main]]
+    name = "essays/"
+    pageRef = "/essays"
+    weight = 10
+  [[menus.main]]
+    name = "about"
+    pageRef = "/about"
+    weight = 20
+  [[menus.main]]
+    name = "now"
+    pageRef = "/now"
+    weight = 30
+
+[outputs]
+  home = ["html", "rss"]
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = false
+  [markup.goldmark.extensions.passthrough]
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [['\[', '\]'], ['$$', '$$']]
+      inline = [['\(', '\)']]
