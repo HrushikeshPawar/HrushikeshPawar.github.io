@@ -31,17 +31,7 @@ Place this file at the repo root so it loads automatically. Companion docs: `blo
 
 Word targets are **caps, not goals** (e.g. "6,000–8,000" means ≤8,000).
 
-## 3. CRITICAL — Claude's role boundaries in this project
-
-The blog's entire value proposition is human-authored depth. LLM-authored prose is disqualifying for the owner's goals.
-
-**Claude Code DOES:** site/infra setup and maintenance; repo scaffolding; experiment harnesses, analysis notebooks, plotting code; reproducibility tooling (pinning, manifests, smoke tests); citation and fact verification; derivation checking; critique of drafts (logic gaps, unsupported claims, structure); line edits **only when explicitly asked**; drafting operational text (recruitment emails, READMEs, commit messages).
-
-**Claude Code DOES NOT:** write or expand article prose; generate new outlines or sections beyond the frozen plan; add scope to experiments; redesign or restyle the site; propose new article ideas mid-cycle (send them to `notes/backlog.md`).
-
-If asked to write article content, point to this section and offer critique or verification instead. This boundary is the owner's own pre-commitment.
-
-## 4. Current state (as of 2026-07-19)
+## 3. Current state (as of 2026-07-19)
 
 - **Exists:** `blog-launch-plan.md` (master plan, FROZEN), `notes/A1-research-kit.md`.
 - **DEPLOYED 2026-07-19:** Hugo site live at https://hrushikeshpawar.github.io (repo
@@ -55,7 +45,7 @@ If asked to write article content, point to this section and offer critique or v
   `experiments/a1-imitation-pilot/` (protocol doc), judge recruitment message.
 - **Plan freeze:** no edits to `blog-launch-plan.md` until two articles have shipped. Deltas and new ideas go to `notes/backlog.md`.
 
-## 5. Decision log (with rationale, so future sessions don't relitigate)
+## 4. Decision log (with rationale, so future sessions don't relitigate)
 
 - **Stack:** Hugo (extended) on GitHub Pages. Repo `HrushikeshPawar/HrushikeshPawar.github.io`,
   URL `https://hrushikeshpawar.github.io`. Custom theme - needs planning (layouts in
@@ -104,7 +94,7 @@ If asked to write article content, point to this section and offer critique or v
   Turing 1950. Summaries (e.g. aman.ai primers) are orientation only — never cited
   in place of primary sources.
 
-## 6. Anti-perfectionism rules (actively enforce; flag violations)
+## 5. Anti-perfectionism rules (actively enforce; flag violations)
 
 1. Hosting: 4 h before first deploy; ≤1 h/week after.
 2. Each article: one claim, one primary artifact, fixed scope guard.
@@ -119,7 +109,7 @@ If asked to write article content, point to this section and offer critique or v
 When the owner proposes mid-cycle scope changes, new tools, site styling, or topic
 switches: name the pattern, cite the rule, offer the backlog.
 
-## 7. Immediate task queue (priority order)
+## 6. Immediate task queue (priority order)
 
 1. **Site deploy (4 h cap).** Hugo site after building locally with the front page meeting
    the done-when; remaining: push to GitHub, verify the Actions workflow publishes
@@ -148,7 +138,7 @@ switches: name the pattern, cite the rule, offer the backlog.
    cleanup. At session start, ask which session type this is and check position
    against the week schedule in §5.
 
-## 8. Session-start checklist for Claude Code
+## 7. Session-start checklist for Claude Code
 
 1. Read this file and skim `blog-launch-plan.md` §§ of the current article.
 2. State current week vs. the schedule; flag if behind (behind = cut scope, not quality).
