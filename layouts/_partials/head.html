@@ -6,6 +6,9 @@
   <meta name="description" content="{{ $desc | plainify | truncate 300 }}">
   <meta name="author" content="{{ site.Params.author }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
   <meta property="og:description" content="{{ $desc | plainify | truncate 300 }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
