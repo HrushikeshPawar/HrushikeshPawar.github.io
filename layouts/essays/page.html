@@ -3,6 +3,12 @@
 <p id="top" class="crumb"><span class="u">hrushikesh@site</span>:~$ cat <a href="{{ .Parent.RelPermalink }}">essays/</a>{{ .File.ContentBaseName }}.md</p>
 {{- $hasToc := and (.Param "toc" | default true) (.TableOfContents | plainify | strings.TrimSpace) -}}
 <div class="essay-layout">
+  {{ if $hasToc }}
+  <aside class="essay-toc" aria-label="On this page">
+    <div class="tt"><span># contents</span><a href="#top" class="toc-top">↑ top</a></div>
+    {{ .TableOfContents }}
+  </aside>
+  {{ end }}
   <article>
     <h1>{{ .Title }}</h1>
     {{ with .Params.subtitle }}<p class="sub">{{ . }}</p>{{ end }}
@@ -12,11 +18,5 @@
       {{ with site.Params.github }} · code + data: <a href="{{ . }}">github.com/HrushikeshPawar</a>{{ end }}
     </div>
   </article>
-  {{ if $hasToc }}
-  <aside class="essay-toc" aria-label="On this page">
-    <div class="tt"><span># contents</span><a href="#top" class="toc-top">↑ top</a></div>
-    {{ .TableOfContents }}
-  </aside>
-  {{ end }}
 </div>
 {{ end }}

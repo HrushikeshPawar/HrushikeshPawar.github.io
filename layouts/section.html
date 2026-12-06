@@ -7,8 +7,12 @@
 <div class="rec">
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="st">[{{ .Params.status }}]</span></h2>
   {{ with .Params.subtitle }}<p class="sub">{{ . }}</p>{{ end }}
-  <p class="claim"><b>claim:</b> {{ .Params.claim }}</p>
-  <p class="kv">track: {{ .Params.track }} · cap: {{ .Params.cap }} words · artifact: {{ .Params.artifact }}</p>
+  {{ with .Params.claim }}<p class="claim"><b>claim:</b> {{ . }}</p>{{ end }}
+  {{- $kv := slice -}}
+  {{- with .Params.track }}{{ $kv = $kv | append (printf "track: %s" .) }}{{ end -}}
+  {{- with .Params.cap }}{{ $kv = $kv | append (printf "cap: %v words" .) }}{{ end -}}
+  {{- with .Params.artifact }}{{ $kv = $kv | append (printf "artifact: %s" .) }}{{ end }}
+  {{ with $kv }}<p class="kv">{{ delimit . " · " }}</p>{{ end }}
 </div>
 {{ end }}
 {{ end }}
