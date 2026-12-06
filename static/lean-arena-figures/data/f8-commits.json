@@ -1,12 +1,6 @@
 {
-  "total_commits": 893,
+  "total_commits": 888,
   "days": [
-    {
-      "date": "2026-10-03",
-      "commits": 5,
-      "milestone": "Day 0",
-      "note": "Repo created; naive LLM 76.72"
-    },
     {
       "date": "2026-10-04",
       "commits": 3,

@@ -4,6 +4,7 @@ subtitle: "One month, 888 commits, and a harness that measures everything for ag
 description: "How I built my Lean Refactor Arena entry: a harness that compiles, counts, and prices every change so language-model agents never have to guess what an edit is worth."
 date: 2026-12-06T00:00:00+05:30
 draft: false
+weight: -1
 tags:
   - lean
   - agents
@@ -12,6 +13,8 @@ tags:
 series:
   - Code Intelligence in Practice
 params:
+  claim: "An agent refactoring Lean proofs should never guess what an edit is worth: the harness compiles, counts and prices every change, and the agent plans its next move from those measured numbers."
+  figures: lean-arena-figures
   track: Track B
   status: published
   toc: true
@@ -75,7 +78,7 @@ And it gets trickier: **the exchange rate between tokens and heartbeats is a loc
 | `time_deriv_time_deriv_electricField_of_isExtrema` | 1,372 | 23,499 | \(100 / 1372 / 3 \approx 0.024\) pts | \(\approx 1.42\) pts | **1,000 HB ≈ 58 tokens** |
 | `putnam_1988_a2` | 2,162 | 58,092 | 0.015 pts | 0.57 pts | **1 token = 26.9 HB** |
 
-{{< fig num="Figure 1" src="f4-exchange.html" caption="Exchange-rate explorer — tokens per 1k heartbeats across the 60 problems" >}}
+{{< fig num="Figure 1" src="f4-exchange.html" caption="Exchange-rate explorer — tokens per 1k heartbeats across the 59 problems with a published reference" >}}
 
 Think about what this means for an agent editing a proof. When a model asks *"should I inline this `have`?"* or *"should I replace `nlinarith` with `rw; ring`?"*, there is no way to reason out the answer in your head. You cannot eyeball whether saving 4 tokens is worth +1,300 heartbeats without knowing the theorem's exchange rate and measuring what Lean actually did. The answer is a measurement. That was the whole game, though on day zero I didn't see it yet.
 
@@ -308,7 +311,7 @@ Theory is cheap; here is what the loop actually looks like inside a single 14.7-
 
 - **Minute 2.** Sol's first compile deletes the outer `have h_main` wrapper—the exact move on card S44: `−172` tokens, `−1,039` heartbeats, score **36.58**.
 - **Minute 3.** The heartbeat island (`job3`) discovers a different proof structure: an explicit `HasDerivAt` witness for \(g(x) = e^{x}\sqrt{2x-1}\). That single structural move drops `−1,680` tokens and `−41,697` heartbeats: **83.16**.
-- **Minute 4.** Sol replaces `nlinarith [hs]` with `rw [hs]; ring`. Look at the numbers: it **adds 1 token** and **cuts 1,013 heartbeats**, jumping to **91.31**. An agent optimizing for proof length would *never* make that edit—it just made the proof longer! An agent reading the packet's exchange rate (1 token = 26.9 heartbeats, so 1,013 heartbeats are worth ~38 tokens) makes that trade immediately.
+- **Minute 4.** Sol has been pushing a second structure, \(g(x) = \sqrt{(2x-1)e^{2x}}\), and its draft fails on the last line, `nlinarith [hs]`. Sol replaces that line with `rw [hs]; ring`. Look at the numbers: against the failing draft, the fix **adds 1 token** and **cuts 1,013 heartbeats**, and the proof closes at 334 tokens and 6,178 heartbeats—a new best, **91.31**. An agent optimizing for proof length would *never* pick that line—it is longer than the one it replaced! An agent reading the packet's exchange rate (1 token = 26.9 heartbeats, so 1,013 heartbeats are worth ~38 tokens) makes that trade immediately.
 - **Minutes 6–10.** Sol and the `trim` worker strip scaffolding: **91.84**, **92.52**, **92.64**.
 - **Minute 11.** The `trim` worker reads the best proof, compiles two drafts, and the harness replies:
 
@@ -355,13 +358,13 @@ Across all 60 problems, the submitted entry finished **rank 13** on the official
 
 The submitted run cost **`$117.57` total**—**`$1.96` per problem on average**, **`$2.66` at most** (the crossing call past my internal `$2.50` limit, well under the `$3` cap). Yield per dollar followed a clean curve: ~30–50 points/`$` in the first `$0.50`, ~18 points/`$` resuming to `$1.00`, and ~9 points/`$` on a fresh `$1.00` run.
 
-{{< fig num="Figure 8" src="f8-commits.html" caption="Commit calendar, 3 Oct – 4 Nov (888 commits)" >}}
+{{< fig num="Figure 8" src="f8-commits.html" caption="Commit calendar, 4 Oct – 4 Nov (888 commits)" >}}
 
 The month in numbers (5 October – 4 November, real-model runs):
 
 | Metric | Count |
 |---|---:|
-| Commits (3 Oct – 4 Nov) | 888 |
+| Commits (4 Oct – 4 Nov) | 888 |
 | Runs | 325 |
 | Model requests | 61,968 |
 | Lean evaluations of candidate proofs | 29,834 |
@@ -385,7 +388,7 @@ Before taking any of these lessons as universal laws, here is what the data does
 
 ## 12. Back to `Core.InitsUpdatesComm`
 
-Look back at `Core.InitsUpdatesComm`, the theorem from day zero. It started at **224 tokens and 4,251 heartbeats**. `luna-blank` scored **33.33**. The naive LLM in a plain Pi session scored **76.72** (126 tokens, 578 heartbeats). In the final submission, `Core.InitsUpdatesComm` sits at **64 tokens, 180 heartbeats, 3/3 toolchains: 88.98**.
+Look back at `Core.InitsUpdatesComm`, the theorem from day zero. It started at **224 tokens and 4,251 heartbeats**. `luna-blank` scored **33.33**. The naive LLM in a plain Pi session scored **76.72** (126 tokens, 578 heartbeats). In the final submission, `Core.InitsUpdatesComm` sits at **64 tokens, 180 heartbeats, 3/3 toolchains: 89.07**.
 
 {{< fig num="Figure 9" src="f5-inits.html" caption="Time-lapse of Core.InitsUpdatesComm — proof per version, per-line heartbeat heat" >}}
 
@@ -401,5 +404,5 @@ The models decide what to try. Lean decides what counts. The harness makes sure 
 
 - **Paper:** *The Harness Measures, the Agents Refactor: A System for Lean Proof Refactoring*, VeriCodeGen @ NeurIPS 2026 (OpenReview #6). [OpenReview](https://openreview.net/forum?id=fG0UhWQlAJ)
 - **Code:** [github.com/HrushikeshPawar/lean-refactor-pi](https://github.com/HrushikeshPawar/lean-refactor-pi) (tag `vericode-submission`).
-- **Figure scripts and data:** `experiments/lean-arena-figures/` in this site's repository.
+- **Figure scripts and data:** `static/lean-arena-figures/` in this site's repository (each figure's JSON is in `data/`).
 - **Prior work & inspiration:** ImProver; ProofOptimizer; Lean Refactor (`arXiv:2605.20244`); FunSearch; MAP-Elites; AlphaEvolve; OPRO; autoresearch; OpenProver; Arbor; SWE-agent; Kimina Lean Server; Pi; OpenCode.
