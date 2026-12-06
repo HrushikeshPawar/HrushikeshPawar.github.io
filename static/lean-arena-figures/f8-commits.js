@@ -1,52 +1,18 @@
-/* ==========================================================================
-   F8 · 33-day commit timeline & milestones
-   D3 v7 interactive timeline + intensity bar chart reading ../data/f8-commits.json
-   ========================================================================== */
 (function () {
   'use strict';
 
-  const DATA_URL = '../data/f8-commits.json';
+  const DATA_URL = 'data/f8-commits.json';
 
-  const root = document.documentElement;
   const chartEl = document.getElementById('chart');
   const tipEl = document.getElementById('tip');
   const detailEl = document.getElementById('detail');
   const milestoneBar = document.getElementById('milestone-bar');
-  const themeBtns = document.querySelectorAll('[data-theme-btn]');
-  const crtBtn = document.getElementById('crt-toggle');
 
   const state = {
     days: [],
-    totalCommits: 893,
-    selectedDate: '2026-10-28' // Peak day (v9, 110 commits) selected initially
+    totalCommits: 0,
+    selectedDate: null
   };
-
-  function setTheme(mode) {
-    if (mode === 'light') {
-      root.setAttribute('data-theme', 'light');
-    } else {
-      root.removeAttribute('data-theme');
-    }
-    themeBtns.forEach((btn) => {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-btn') === mode ? 'true' : 'false');
-    });
-  }
-
-  function toggleCrt() {
-    const isOn = root.getAttribute('data-crt') === 'on';
-    if (isOn) {
-      root.removeAttribute('data-crt');
-      crtBtn.setAttribute('aria-pressed', 'false');
-    } else {
-      root.setAttribute('data-crt', 'on');
-      crtBtn.setAttribute('aria-pressed', 'true');
-    }
-  }
-
-  themeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => setTheme(btn.getAttribute('data-theme-btn')));
-  });
-  crtBtn.addEventListener('click', toggleCrt);
 
   function intensityFill(commits) {
     if (commits <= 0) return 'var(--bg)';
@@ -54,14 +20,6 @@
     if (commits <= 35) return 'var(--amber-muted)';
     if (commits <= 65) return 'var(--amber-mid)';
     return 'var(--accent)';
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
   }
 
   function formatShortDate(iso) {
@@ -75,31 +33,30 @@
     if (!day) return;
     const pct = ((day.commits / state.totalCommits) * 100).toFixed(1);
     const badgeHtml = day.milestone
-      ? '<span class="f8-detail-badge">' + escapeHtml(day.milestone) + '</span>'
+      ? '<span class="f8-detail-badge">' + FigCommon.escapeHtml(day.milestone) + '</span>'
       : '<span class="f8-detail-badge is-plain">build day</span>';
     const noteHtml = day.note
-      ? '<p class="f8-note"><b>Milestone note:</b> ' + escapeHtml(day.note) + '</p>'
+      ? '<p class="f8-note"><b>Milestone note:</b> ' + FigCommon.escapeHtml(day.note) + '</p>'
       : '<p class="f8-note is-empty">No milestone tag recorded on this date.</p>';
 
     detailEl.innerHTML = [
       '<div class="f8-detail-head">',
-      '  <h2 class="f8-detail-date num">' + escapeHtml(day.date) + ' · Day ' + day.dayIndex + ' of ' + state.days.length + '</h2>',
+      '  <h2 class="f8-detail-date num">' + FigCommon.escapeHtml(day.date) + ' · Day ' + day.dayIndex + ' of ' + state.days.length + '</h2>',
       '  ' + badgeHtml,
       '</div>',
       '<div class="f8-stats num">',
       '  <div class="f8-stat"><span class="f8-stat-k">Commits</span><span class="f8-stat-v">' + day.commits + '</span></div>',
       '  <div class="f8-stat"><span class="f8-stat-k">Share of log</span><span class="f8-stat-v">' + pct + '%</span></div>',
       '  <div class="f8-stat"><span class="f8-stat-k">Cumulative</span><span class="f8-stat-v">' + day.cumulative + ' / ' + state.totalCommits + '</span></div>',
-      '  <div class="f8-stat"><span class="f8-stat-k">Campaign total (post-Day 0)</span><span class="f8-stat-v">' + day.campaignCumulative + ' / 888</span></div>',
       '</div>',
       noteHtml
     ].join('\n');
   }
 
   function showTip(ev, day) {
-    const ms = day.milestone ? ' · <b>' + escapeHtml(day.milestone) + '</b>' : '';
-    const note = day.note ? '<br>' + escapeHtml(day.note) : '';
-    tipEl.innerHTML = '<b>' + escapeHtml(day.date) + '</b>' + ms + '<br>Commits: <b>' + day.commits + '</b> (cum. ' + day.cumulative + ')' + note;
+    const ms = day.milestone ? ' · <b>' + FigCommon.escapeHtml(day.milestone) + '</b>' : '';
+    const note = day.note ? '<br>' + FigCommon.escapeHtml(day.note) : '';
+    tipEl.innerHTML = '<b>' + FigCommon.escapeHtml(day.date) + '</b>' + ms + '<br>Commits: <b>' + day.commits + '</b> (cum. ' + day.cumulative + ')' + note;
     tipEl.style.display = 'block';
     moveTip(ev);
   }
@@ -172,13 +129,13 @@
       .paddingInner(0.18)
       .paddingOuter(0.08);
 
-    const maxCommits = d3.max(state.days, (d) => d.commits) || 110;
+    const maxCommits = d3.max(state.days, (d) => d.commits);
     const y = d3.scaleLinear()
       .domain([0, Math.ceil(maxCommits / 20) * 20])
       .range([barH, 0]);
 
     // Horizontal gridlines & Y-axis labels
-    const yTicks = [0, 20, 40, 60, 80, 100, 120];
+    const yTicks = d3.range(0, y.domain()[1] + 1, 20);
     g.selectAll('.f8-grid')
       .data(yTicks)
       .join('line')
@@ -250,8 +207,9 @@
       .attr('rx', 2)
       .attr('fill', (d) => intensityFill(d.commits));
 
-    // X-axis date ticks (every ~7 days + first & last)
-    const tickDates = ['2026-10-03', '2026-10-10', '2026-10-17', '2026-10-24', '2026-10-31', '2026-11-04'];
+    const tickDates = state.days
+      .filter((d, i) => i % 7 === 0 || i === state.days.length - 1)
+      .map((d) => d.date);
     g.selectAll('.f8-x-lbl')
       .data(tickDates)
       .join('text')
@@ -264,7 +222,6 @@
     // Milestone pins above the bars, with 2-row stagger for adjacent pins
     const milestones = state.days.filter((d) => d.milestone);
     const staggerRow = {
-      'Day 0': 0,
       'v1': 1,
       'v5': 0,
       'v6': 0,
@@ -325,6 +282,11 @@
     });
   }
 
+  function pickInitialDay(days) {
+    const submit = days.find((d) => d.milestone === 'Submit');
+    return (submit || days[days.length - 1]).date;
+  }
+
   async function init() {
     try {
       const res = await fetch(DATA_URL);
@@ -332,27 +294,24 @@
       const payload = await res.json();
 
       let cum = 0;
-      let campCum = 0;
-      state.totalCommits = payload.total_commits || 893;
+      state.totalCommits = payload.total_commits;
       state.days = (payload.days || []).map((d, idx) => {
         cum += d.commits;
-        if (idx > 0) campCum += d.commits;
         return {
           date: d.date,
           commits: d.commits,
           milestone: d.milestone,
           note: d.note,
           dayIndex: idx + 1,
-          cumulative: cum,
-          campaignCumulative: campCum
+          cumulative: cum
         };
       });
 
       buildMilestoneBar();
       renderChart();
-      selectDate(state.selectedDate);
+      selectDate(pickInitialDay(state.days));
     } catch (err) {
-      chartEl.innerHTML = '<p style="color:var(--amber-err);padding:1rem;">Failed to load ' + escapeHtml(DATA_URL) + ': ' + escapeHtml(err.message) + '</p>';
+      FigCommon.showLoadError(chartEl, err, DATA_URL);
     }
   }
 

@@ -5,25 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F1: The loop, replayed</title>
 <meta name="description" content="One real Lean-arena run, beat by beat: what the agent said, what the harness measured, and how the proof changed.">
+<link rel="stylesheet" href="amber-tokens.css">
 <link rel="stylesheet" href="f1-loop.css">
-<style>
-/* prototype only: the site provides these */
-:root {
-  --bg: #120d05; --ink: #e6c391; --dim: #8f7347; --accent: #ffb347;
-  --rule: #2e2412; --hl: #1b1408;
-  color-scheme: dark;
-}
-:root[data-theme="light"] {
-  --bg: #f5eede; --ink: #4a3a20; --dim: #8c7a5a; --accent: #9a5b00;
-  --rule: #e0d6bd; --hl: #ece4cf;
-  color-scheme: light;
-}
-</style>
+<script src="embed-bridge.js"></script>
+<script src="fig-common.js"></script>
 </head>
 <body>
 <main class="wrap">
   <header class="top">
-    <p class="kicker">F1 &middot; putnam_1988_a2 &middot; Sol orchestrator, DeepSeek workers &middot; 14.7 min &middot; $0.50 budget</p>
+    <p class="kicker">putnam_1988_a2 &middot; Sol orchestrator, DeepSeek workers &middot; 14.7 min &middot; $0.50 budget</p>
     <h1>The loop, replayed</h1>
     <p class="legend">Dotted numbers link to the step where the harness first reported them. Harness values count up or down as each step is replayed.</p>
     <div class="topbar">
@@ -68,6 +58,5 @@
   <p class="foot">Source: data/putnam_1988_a2/f1-loop.json, curated from the run by curate_f1.py. Every quote is copied from a run file; nothing is paraphrased.</p>
 </main>
 <script src="f1-loop.js"></script>
-  <script src="embed-bridge.js"></script>
 </body>
 </html>

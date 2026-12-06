@@ -1,14 +1,8 @@
 /* F1 "The loop, replayed". Amber Phosphor tokens; no build step.
    The stage has a fixed height: stepping changes content inside it, never the page height. */
 
-@font-face { font-family: "Monaspace Neon"; src: url("/static/fonts/MonaspaceNeon-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Monaspace Neon"; src: url("/static/fonts/MonaspaceNeon-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Monaspace Neon"; src: url("/static/fonts/MonaspaceNeon-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-
-/* Figure-only tokens. The site tokens (--bg, --ink, --dim, --accent, --rule, --hl) follow the
-   site theme through its CSS custom properties; the prototype supplies them in f1-loop.html. */
-:root { --regress: #e07a5f; }
-:root[data-theme="light"] { --regress: #a23b2a; }
+/* Figure-only token: the error red, aliased to the theme's error colour. */
+:root { --regress: var(--amber-err); }
 
 html, body { background: var(--bg); color: var(--ink); }
 body {
@@ -224,39 +218,4 @@ button.fold {
   .track { gap: 2px; }
   .tick { font-size: .66rem; }
   .seg { margin-left: 0; }
-}
-
-/* ---- Embedded iframe overrides ---- */
-html.in-iframe,
-html.in-iframe body {
-  overflow: hidden !important;
-  min-height: 0 !important;
-}
-html.in-iframe .fig-ctl {
-  display: none !important;
-}
-html.in-iframe .wrap {
-  max-width: 100% !important;
-  padding: 0.9rem 1rem !important;
-  overflow-x: hidden !important;
-}
-
-/* ---- Amber Phosphor scrollbars ---- */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule) var(--bg);
-}
-*::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-*::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-*::-webkit-scrollbar-thumb {
-  background: var(--rule);
-  border-radius: 3px;
-}
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
 }

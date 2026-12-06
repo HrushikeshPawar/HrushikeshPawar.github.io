@@ -1,5 +1,5 @@
 /* ==========================================================================
-   F7 · Lean Arena architecture & one-ledger team
+   Lean Arena architecture & one-ledger team
    Interactive controller for Pipeline (5 Stages) and Team & One Ledger
    ========================================================================== */
 (function () {
@@ -200,44 +200,12 @@
     svgCache: {}
   };
 
-  const root = document.documentElement;
   const svgHost = document.getElementById('svg-host');
   const chipBar = document.getElementById('chip-bar');
   const detailEl = document.getElementById('detail');
   const rawLink = document.getElementById('svg-raw-link');
   const tabPipeline = document.getElementById('tab-pipeline');
   const tabTeam = document.getElementById('tab-team');
-  const themeBtns = document.querySelectorAll('[data-theme-btn]');
-  const crtBtn = document.getElementById('crt-toggle');
-
-  function setTheme(mode) {
-    if (mode === 'light') {
-      root.setAttribute('data-theme', 'light');
-    } else {
-      root.removeAttribute('data-theme');
-    }
-    themeBtns.forEach((btn) => {
-      const active = btn.getAttribute('data-theme-btn') === mode;
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-  }
-
-  function toggleCrt() {
-    const isOn = root.getAttribute('data-crt') === 'on';
-    if (isOn) {
-      root.removeAttribute('data-crt');
-      crtBtn.setAttribute('aria-pressed', 'false');
-    } else {
-      root.setAttribute('data-crt', 'on');
-      crtBtn.setAttribute('aria-pressed', 'true');
-    }
-  }
-
-  themeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => setTheme(btn.getAttribute('data-theme-btn')));
-  });
-  crtBtn.addEventListener('click', toggleCrt);
-
   function renderDetail(item) {
     if (!item) return;
     detailEl.innerHTML = [
@@ -259,13 +227,7 @@
     ].join('\n');
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  const escapeHtml = FigCommon.escapeHtml;
 
   function currentSelectionId() {
     return state.view === 'pipeline' ? state.selectedPipeline : state.selectedTeam;
@@ -337,7 +299,7 @@
 
     if (!state.svgCache[file]) {
       try {
-        const res = await fetch(file + '?v=2', { cache: 'no-store' });
+        const res = await fetch(file);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         state.svgCache[file] = await res.text();
       } catch (_err) {

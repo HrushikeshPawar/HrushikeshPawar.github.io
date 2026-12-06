@@ -1,20 +1,14 @@
 {{- $src := .Get "src" -}}
-{{- $caption := .Get "caption" -}}
-{{- $num := .Get "num" | default (printf "Figure %d" (add .Ordinal 1)) -}}
-{{- $sep := cond (in $src "?") "&" "?" -}}
-{{- $url := printf "lean-arena-figures/proto/%s%sfigId=%d&num=%s" $src $sep .Ordinal ($num | urlquery) | absURL -}}
-{{- $rawUrl := printf "lean-arena-figures/proto/%s" $src | absURL -}}
-<figure class="essay-fig" style="margin: 1.5rem 0; border: 1px solid var(--rule, #3a2e14); background: var(--card-bg, #0d0a04); padding: 0;">
-  <iframe
-    class="essay-fig-frame"
-    data-fig-id="{{ .Ordinal }}"
-    src="{{ $url }}"
-    scrolling="no"
-    style="width: 100%; height: 480px; border: 0; display: block; overflow: hidden;"
-    title="{{ $num }}: {{ $caption | default $src }}">
-  </iframe>
-  <figcaption style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.45rem 0.75rem; border-top: 1px solid var(--rule, #3a2e14); font-size: 0.8rem; color: var(--dim, #b38936); margin-top: 0;">
-    <span><strong>{{ $num }}:</strong> {{ with $caption }}{{ . }}{{ else }}{{ $src }}{{ end }}</span>
-    <a href="{{ $rawUrl }}" target="_blank" rel="noopener" style="white-space: nowrap;">open full-screen ↗</a>
+{{- $num := .Get "num" -}}
+{{- $base := .Page.Params.figures -}}
+{{- if not $num }}{{ errorf "fig shortcode in %s: num is required" .Page.File.Path }}{{ end -}}
+{{- if not $base }}{{ errorf "fig shortcode in %s: set the figures front-matter param" .Page.File.Path }}{{ end -}}
+{{- $caption := .Get "caption" | default $src -}}
+{{- $url := printf "%s/%s" (strings.TrimSuffix "/" $base) $src | relURL -}}
+<figure class="essay-fig">
+  <iframe class="essay-fig-frame" src="{{ $url }}" loading="lazy" scrolling="no" title="{{ $num }}: {{ $caption }}"></iframe>
+  <figcaption>
+    <span><strong>{{ $num }}:</strong> {{ $caption }}</span>
+    <a href="{{ $url }}" target="_blank" rel="noopener">open full-screen ↗</a>
   </figcaption>
 </figure>

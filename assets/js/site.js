@@ -3,24 +3,10 @@
   var themeBtn = document.getElementById('themeToggle');
   var crtBtn = document.getElementById('crtToggle');
 
-  function syncFigureThemes() {
-    var theme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-    var crt = root.getAttribute('data-crt') === 'on' ? 'on' : 'off';
-    var frames = document.querySelectorAll('iframe.essay-fig-frame');
-    for (var i = 0; i < frames.length; i++) {
-      try {
-        if (frames[i].contentWindow) {
-          frames[i].contentWindow.postMessage({ type: 'site-theme', theme: theme, crt: crt }, '*');
-        }
-      } catch (e) {}
-    }
-  }
-
   function setTheme(t, persist) {
     root.setAttribute('data-theme', t);
     if (themeBtn) themeBtn.textContent = 'theme: ' + t;
     if (persist) { try { localStorage.setItem('theme', t); } catch (e) {} }
-    syncFigureThemes();
   }
   function setCrt(on, persist) {
     if (on) root.setAttribute('data-crt', 'on');
@@ -30,10 +16,8 @@
       crtBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     if (persist) { try { localStorage.setItem('crt', on ? 'on' : 'off'); } catch (e) {} }
-    syncFigureThemes();
   }
 
-  // reflect state set by the inline head script
   setTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
   var crtStored = null;
   try { crtStored = localStorage.getItem('crt'); } catch (e) {}
@@ -49,26 +33,24 @@
     setCrt(root.getAttribute('data-crt') !== 'on', true);
   });
 
-  // Sync theme on iframe load & resize iframes to content height
+  // Figures are same-origin, so size each frame from its own body. Theme sync lives in
+  // static/lean-arena-figures/embed-bridge.js, which mirrors this page's data-theme / data-crt.
+  function fitFrame(frame) {
+    var body = frame.contentDocument && frame.contentDocument.body;
+    if (!body) return;
+    var resize = function () { frame.style.height = body.scrollHeight + 'px'; };
+    resize();
+    // The observer must belong to the frame's window: one from this window never reports changes in another document.
+    var RO = frame.contentWindow && frame.contentWindow.ResizeObserver;
+    if (RO) new RO(resize).observe(body);
+  }
   var figFrames = document.querySelectorAll('iframe.essay-fig-frame');
   for (var i = 0; i < figFrames.length; i++) {
-    figFrames[i].addEventListener('load', syncFigureThemes);
+    figFrames[i].addEventListener('load', function (ev) { fitFrame(ev.target); });
+    var doc = figFrames[i].contentDocument;
+    if (doc && doc.readyState === 'complete' && doc.URL !== 'about:blank') fitFrame(figFrames[i]);
   }
 
-  window.addEventListener('message', function (ev) {
-    var d = ev && ev.data;
-    if (!d) return;
-    if (d.type === 'fig-height' && d.id !== undefined && typeof d.height === 'number' && d.height > 0) {
-      var target = document.querySelector('iframe.essay-fig-frame[data-fig-id="' + String(d.id) + '"]');
-      if (target) {
-        target.style.height = (Math.ceil(d.height) + 4) + 'px';
-      }
-    } else if (d.type === 'fig-ready') {
-      syncFigureThemes();
-    }
-  });
-
-  // Highlight active section in sticky essay TOC
   var tocLinks = document.querySelectorAll('.essay-toc a[href^="#"]');
   if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
     var linkById = {};

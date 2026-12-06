@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const DATA_URL = '../data/f4-exchange.json';
+  const DATA_URL = 'data/f4-exchange.json';
   const VIEW_W = 920;
   const VIEW_H = 500;
   const MARGIN = { top: 28, right: 34, bottom: 52, left: 68 };
@@ -40,49 +40,7 @@
   const simRateEl = document.getElementById('sim-rate');
   const simResetBtn = document.getElementById('sim-reset');
 
-  function initThemeControls() {
-    const root = document.documentElement;
-    const btnDark = document.getElementById('btn-dark');
-    const btnLight = document.getElementById('btn-light');
-    const btnCrt = document.getElementById('btn-crt');
-
-    function syncButtons() {
-      const isLight = root.getAttribute('data-theme') === 'light';
-      const isCrt = root.getAttribute('data-crt') === 'on';
-      btnDark.setAttribute('aria-pressed', String(!isLight));
-      btnLight.setAttribute('aria-pressed', String(isLight));
-      btnCrt.setAttribute('aria-pressed', String(isCrt));
-    }
-
-    btnDark.addEventListener('click', () => {
-      root.setAttribute('data-theme', 'dark');
-      syncButtons();
-    });
-
-    btnLight.addEventListener('click', () => {
-      root.setAttribute('data-theme', 'light');
-      syncButtons();
-    });
-
-    btnCrt.addEventListener('click', () => {
-      if (root.getAttribute('data-crt') === 'on') {
-        root.removeAttribute('data-crt');
-      } else {
-        root.setAttribute('data-crt', 'on');
-      }
-      syncButtons();
-    });
-
-    syncButtons();
-  }
-
-  function escHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  const escHtml = FigCommon.escapeHtml;
 
   function fmtCompact(v) {
     if (v >= 1e6) return `${(v / 1e6).toFixed(v % 1e6 === 0 ? 0 : 1)}M`;
@@ -96,25 +54,11 @@
   }
 
   function showTip(event, html) {
-    tipEl.innerHTML = html;
-    tipEl.style.display = 'block';
-    const pad = 14;
-    const rect = tipEl.getBoundingClientRect();
-    let x = event.clientX + pad;
-    let y = event.clientY - rect.height / 2;
-    if (x + rect.width > window.innerWidth - 10) {
-      x = event.clientX - rect.width - pad;
-    }
-    if (y < 8) y = 8;
-    if (y + rect.height > window.innerHeight - 8) {
-      y = window.innerHeight - rect.height - 8;
-    }
-    tipEl.style.left = `${x}px`;
-    tipEl.style.top = `${y}px`;
+    FigCommon.showTip(tipEl, event, html);
   }
 
   function hideTip() {
-    tipEl.style.display = 'none';
+    FigCommon.hideTip(tipEl);
   }
 
   function updateSimulatorUI() {
@@ -414,7 +358,7 @@
         selectProblem(d);
       });
 
-    // Hero callouts with collision-free placement
+    // Hero callouts
     const heroes = problems.filter((d) => d.hero);
     const placed = resolveHeroLabels(heroes, x, y, innerW, innerH);
 
@@ -466,7 +410,6 @@
     });
   }
 
-  initThemeControls();
   initProjectFilters();
   initSimulatorControls();
 
@@ -483,6 +426,6 @@
       if (defaultProb) selectProblem(defaultProb);
     })
     .catch((err) => {
-      chartEl.innerHTML = `<p style="color:var(--amber-err);margin:0;">Failed to load ${DATA_URL}: ${escHtml(err.message)}</p>`;
+      FigCommon.showLoadError(chartEl, err, DATA_URL);
     });
 })();

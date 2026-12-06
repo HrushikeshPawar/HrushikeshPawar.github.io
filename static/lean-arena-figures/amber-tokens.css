@@ -1,6 +1,6 @@
 /* ==========================================================================
    Amber Phosphor — shared design tokens & base styles for F2–F8
-   Mirrors assets/css/main.css (Dark Amber, Light Teletype, Full CRT)
+   Figure tokens. Base tokens must match the :root blocks in assets/css/main.css; --amber-* and --card-bg are figure-only.
    ========================================================================== */
 
 @font-face {
@@ -37,7 +37,7 @@
   --scan: 0.06;
   --vignette: 0;
 
-  /* Derived Amber Phosphor semantic palette (no blue/teal/neon-green) */
+  /* Derived Amber Phosphor semantic palette */
   --amber-bright: #ffd085;
   --amber-mid: #e69d35;
   --amber-muted: #9a7438;
@@ -102,6 +102,15 @@
   --glow: none;
   --scan: 0.05;
   --vignette: 1;
+
+  --amber-bright: #734000;
+  --amber-mid: #b56c00;
+  --amber-muted: #8c7a5a;
+  --amber-faint: #d8cba6;
+  --amber-err: #a83c14;
+  --amber-err-bg: rgba(168, 60, 20, 0.08);
+  --amber-hi-bg: rgba(154, 91, 0, 0.09);
+  --card-bg: #efe6d0;
 }
 
 * {
@@ -272,6 +281,11 @@ button.ap-btn:focus-visible {
 
 .ap-tip b {
   color: var(--accent);
+}
+
+.fig-load-error {
+  color: var(--amber-err);
+  margin: 0;
 }
 
 .ap-caption {

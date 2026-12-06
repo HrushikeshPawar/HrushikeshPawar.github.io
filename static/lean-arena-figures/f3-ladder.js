@@ -1,15 +1,14 @@
 (function () {
   'use strict';
 
-  const DATA_URL = '../data/f3-ladder.json';
+  const DATA_URL = 'data/f3-ladder.json';
   const VIEW_W = 920;
   const VIEW_H = 430;
   const MARGIN = { top: 54, right: 36, bottom: 68, left: 56 };
   const INNER_W = VIEW_W - MARGIN.left - MARGIN.right;
   const INNER_H = VIEW_H - MARGIN.top - MARGIN.bottom;
 
-  const REDUCED_MOTION = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REDUCED_MOTION = FigCommon.reducedMotion;
   const DUR_SLIDE = REDUCED_MOTION ? 0 : 420;
   const DUR_TRACE_DELAY = REDUCED_MOTION ? 0 : 200;
   const DUR_TRACE = REDUCED_MOTION ? 0 : 650;
@@ -34,42 +33,6 @@
   const captionEl = document.getElementById('f3-caption');
   const legendEl = document.getElementById('f3-legend');
 
-  function initThemeControls() {
-    const root = document.documentElement;
-    const btnDark = document.getElementById('btn-dark');
-    const btnLight = document.getElementById('btn-light');
-    const btnCrt = document.getElementById('btn-crt');
-
-    function syncButtons() {
-      const isLight = root.getAttribute('data-theme') === 'light';
-      const isCrt = root.getAttribute('data-crt') === 'on';
-      btnDark.setAttribute('aria-pressed', String(!isLight));
-      btnLight.setAttribute('aria-pressed', String(isLight));
-      btnCrt.setAttribute('aria-pressed', String(isCrt));
-    }
-
-    btnDark.addEventListener('click', () => {
-      root.setAttribute('data-theme', 'dark');
-      syncButtons();
-    });
-
-    btnLight.addEventListener('click', () => {
-      root.setAttribute('data-theme', 'light');
-      syncButtons();
-    });
-
-    btnCrt.addEventListener('click', () => {
-      if (root.getAttribute('data-crt') === 'on') {
-        root.removeAttribute('data-crt');
-      } else {
-        root.setAttribute('data-crt', 'on');
-      }
-      syncButtons();
-    });
-
-    syncButtons();
-  }
-
   function fmtNum(val, suffix) {
     if (val === null || val === undefined) return 'n/a';
     const s = Number(val).toLocaleString('en-US');
@@ -81,34 +44,14 @@
     return `$${Number(val).toFixed(val < 0.05 ? 3 : 2)}`;
   }
 
-  function escHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  const escHtml = FigCommon.escapeHtml;
 
   function showTip(event, html) {
-    tipEl.innerHTML = html;
-    tipEl.style.display = 'block';
-    const pad = 14;
-    const rect = tipEl.getBoundingClientRect();
-    let x = event.clientX + pad;
-    let y = event.clientY - rect.height / 2;
-    if (x + rect.width > window.innerWidth - 10) {
-      x = event.clientX - rect.width - pad;
-    }
-    if (y < 8) y = 8;
-    if (y + rect.height > window.innerHeight - 8) {
-      y = window.innerHeight - rect.height - 8;
-    }
-    tipEl.style.left = `${x}px`;
-    tipEl.style.top = `${y}px`;
+    FigCommon.showTip(tipEl, event, html);
   }
 
   function hideTip() {
-    tipEl.style.display = 'none';
+    FigCommon.hideTip(tipEl);
   }
 
   function renderLegend() {
@@ -692,7 +635,6 @@
     });
   }
 
-  initThemeControls();
   initModeSwitcher();
 
   fetch(DATA_URL)
@@ -715,6 +657,6 @@
       updateChart(true);
     })
     .catch((err) => {
-      chartEl.innerHTML = `<p style="color:var(--amber-err);margin:0;">Failed to load ${DATA_URL}: ${escHtml(err.message)}</p>`;
+      FigCommon.showLoadError(chartEl, err, DATA_URL);
     });
 })();

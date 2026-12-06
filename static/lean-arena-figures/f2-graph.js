@@ -2,9 +2,9 @@
 (function () {
   "use strict";
 
-  const DATA_URL = "../data/putnam_1988_a2/f2-graph.json";
+  const DATA_URL = "data/putnam_1988_a2/f2-graph.json";
   const REPLAY_MS = 8000;
-  const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const REDUCED = FigCommon.reducedMotion;
 
   // Pure Amber Phosphor actor groups: CSS colour token + distinct SVG shape.
   const GROUPS = [
@@ -172,32 +172,9 @@
 
     $("#replay").addEventListener("click", replay);
 
-    const root = document.documentElement;
-    const refreshTheme = () => {
+    window.addEventListener("figthemechange", () => {
       buildLegend();
       draw();
-    };
-
-    $("#theme-dark").addEventListener("click", () => {
-      delete root.dataset.theme;
-      $("#theme-dark").setAttribute("aria-pressed", "true");
-      $("#theme-light").setAttribute("aria-pressed", "false");
-      refreshTheme();
-    });
-
-    $("#theme-light").addEventListener("click", () => {
-      root.dataset.theme = "light";
-      $("#theme-dark").setAttribute("aria-pressed", "false");
-      $("#theme-light").setAttribute("aria-pressed", "true");
-      refreshTheme();
-    });
-
-    $("#crt-toggle").addEventListener("click", () => {
-      const nextOn = root.dataset.crt !== "on";
-      if (nextOn) root.dataset.crt = "on";
-      else delete root.dataset.crt;
-      $("#crt-toggle").setAttribute("aria-pressed", String(nextOn));
-      refreshTheme();
     });
 
     syncScoreRangeButton();
@@ -376,7 +353,7 @@
         .attr("x", m.left + innerW - 2).attr("y", m.top + 14).text("unscored");
     }
 
-    // Baseline strip for failed attempts (label sits inside empty 0..1.8m zone so it never clips)
+    // Baseline strip for failed attempts (label sits inside empty 0..1.8m zone)
     svg.append("line").attr("class", "lane-rule")
       .attr("x1", m.left).attr("x2", m.left + innerW)
       .attr("y1", baselineY).attr("y2", baselineY);
@@ -391,7 +368,7 @@
     svg.append("text").attr("class", "axis-label").attr("text-anchor", "end")
       .attr("x", m.left + innerW).attr("y", axisY + 24).text("minutes into run");
 
-    // Lineage edges layer (populated ONLY on hover or click)
+    // Lineage edges layer
     currentEdgeLayer = svg.append("g").attr("class", "edges");
     renderLineageEdges();
 
@@ -490,7 +467,7 @@
         });
     }
 
-    // Metric-aware, responsive annotations (no phone-width overlaps or clipping)
+    // Metric-aware, responsive annotations
     const annSpec = getAnnotations(small, m, h);
     const annLayer = svg.append("g");
     for (const [id, a] of Object.entries(annSpec)) {

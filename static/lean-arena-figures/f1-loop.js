@@ -1,12 +1,11 @@
 /* F1 "The loop, replayed". Renders data/putnam_1988_a2/f1-loop.json.
-   DOM is built with createElement and textContent only: no innerHTML.
    Markdown is a small subset (headings, bullets, **bold**, `code`), parsed into nodes. */
 (() => {
   "use strict";
 
-  const DATA_URL = "../data/putnam_1988_a2/f1-loop.json";
+  const DATA_URL = "data/putnam_1988_a2/f1-loop.json";
   const MINUS = "−";
-  const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const REDUCED = FigCommon.reducedMotion;
   const PLAY_MS = 3200;
   const CONTEXT = 2;        // unchanged lines kept around each proof change
   const FOLD_AT = 12;       // runs longer than this are folded

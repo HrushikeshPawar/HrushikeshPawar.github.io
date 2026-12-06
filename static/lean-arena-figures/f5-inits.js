@@ -1,13 +1,13 @@
 (function () {
   'use strict';
 
-  const DATA_URL = '../data/f5-inits-timelapse.json';
+  const DATA_URL = 'data/f5-inits-timelapse.json';
 
   const SHORT_LABELS = {
     'reference': 'Reference (224 / 4,251 / 33.33)',
     'luna-source': 'luna-source (147 / 1,456 / 66.71)',
     'qwen38-v4': 'qwen38-v4 (221 / 557 / 62.75)',
-    'final': 'Final Submission (64 / 180 / 88.98)'
+    'final': 'Final Submission (64 / 180 / 89.07)'
   };
 
   const LEAN_KEYWORDS = new Set([
@@ -29,9 +29,6 @@
   };
 
   const els = {
-    btnDark: document.getElementById('btn-dark'),
-    btnLight: document.getElementById('btn-light'),
-    btnCrt: document.getElementById('btn-crt'),
     btnPrev: document.getElementById('btn-prev'),
     btnNext: document.getElementById('btn-next'),
     slider: document.getElementById('stage-slider'),
@@ -51,35 +48,7 @@
     codeView: document.getElementById('code-view')
   };
 
-  function setupThemeControls() {
-    const root = document.documentElement;
-
-    function setTheme(mode) {
-      root.setAttribute('data-theme', mode);
-      els.btnDark.setAttribute('aria-pressed', String(mode === 'dark'));
-      els.btnLight.setAttribute('aria-pressed', String(mode === 'light'));
-    }
-
-    els.btnDark.addEventListener('click', () => setTheme('dark'));
-    els.btnLight.addEventListener('click', () => setTheme('light'));
-    els.btnCrt.addEventListener('click', () => {
-      const on = root.getAttribute('data-crt') === 'on';
-      if (on) {
-        root.removeAttribute('data-crt');
-        els.btnCrt.setAttribute('aria-pressed', 'false');
-      } else {
-        root.setAttribute('data-crt', 'on');
-        els.btnCrt.setAttribute('aria-pressed', 'true');
-      }
-    });
-  }
-
-  function escapeHtml(str) {
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-  }
+  const escapeHtml = FigCommon.escapeHtml;
 
   function highlightLeanLine(rawLine) {
     const commentIdx = rawLine.indexOf('--');
@@ -220,7 +189,6 @@
   }
 
   async function init() {
-    setupThemeControls();
     setupNavigation();
     try {
       const res = await fetch(DATA_URL);

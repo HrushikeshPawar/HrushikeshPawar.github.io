@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>F2 · one run's candidate graph</title>
+<title>one run's candidate graph</title>
 <link rel="stylesheet" href="amber-tokens.css">
 <link rel="stylesheet" href="f2-graph.css">
+<script src="embed-bridge.js"></script>
+<script src="fig-common.js"></script>
 </head>
 <body>
 <div class="fig-wrap">
   <header class="fig-head">
     <div>
-      <h1 class="fig-title">F2 · one run's candidate graph</h1>
+      <h1 class="fig-title">one run's candidate graph</h1>
       <p class="fig-sub">putnam_1988_a2 · one Lean proof-refactoring run · Sol + DeepSeek worker jobs</p>
     </div>
     <div class="fig-ctl" role="group" aria-label="Display theme">
-      <button type="button" class="ap-btn" id="theme-dark" aria-pressed="true">dark amber</button>
-      <button type="button" class="ap-btn" id="theme-light" aria-pressed="false">light teletype</button>
-      <button type="button" class="ap-btn" id="crt-toggle" aria-pressed="false">full crt</button>
+      <button type="button" class="ap-btn" data-theme-btn="dark">dark amber</button>
+      <button type="button" class="ap-btn" data-theme-btn="light">light teletype</button>
+      <button type="button" class="ap-btn" data-crt-btn>full crt</button>
     </div>
   </header>
 
@@ -49,6 +51,5 @@
 </div>
 <script src="vendor/d3.v7.9.0.min.js"></script>
 <script src="f2-graph.js"></script>
-  <script src="embed-bridge.js"></script>
 </body>
 </html>

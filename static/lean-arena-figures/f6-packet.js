@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const DATA_URL = '../data/f6-packet-diff.json';
+  const DATA_URL = 'data/f6-packet-diff.json';
 
   function range(start, end) {
     const out = [];
@@ -64,9 +64,6 @@
   };
 
   const els = {
-    btnDark: document.getElementById('btn-dark'),
-    btnLight: document.getElementById('btn-light'),
-    btnCrt: document.getElementById('btn-crt'),
     blankTitle: document.getElementById('blank-title'),
     blankMeta: document.getElementById('blank-meta'),
     blankBody: document.getElementById('blank-body'),
@@ -76,29 +73,6 @@
     lensCallout: document.getElementById('lens-callout'),
     v10Body: document.getElementById('v10-body')
   };
-
-  function setupThemeControls() {
-    const root = document.documentElement;
-
-    function setTheme(mode) {
-      root.setAttribute('data-theme', mode);
-      els.btnDark.setAttribute('aria-pressed', String(mode === 'dark'));
-      els.btnLight.setAttribute('aria-pressed', String(mode === 'light'));
-    }
-
-    els.btnDark.addEventListener('click', () => setTheme('dark'));
-    els.btnLight.addEventListener('click', () => setTheme('light'));
-    els.btnCrt.addEventListener('click', () => {
-      const on = root.getAttribute('data-crt') === 'on';
-      if (on) {
-        root.removeAttribute('data-crt');
-        els.btnCrt.setAttribute('aria-pressed', 'false');
-      } else {
-        root.setAttribute('data-crt', 'on');
-        els.btnCrt.setAttribute('aria-pressed', 'true');
-      }
-    });
-  }
 
   function renderBlank(data) {
     els.blankTitle.textContent = data.blank_title;
@@ -216,7 +190,6 @@
   }
 
   async function init() {
-    setupThemeControls();
     buildLensChips();
     try {
       const res = await fetch(DATA_URL);
