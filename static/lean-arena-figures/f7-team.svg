@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="100%" height="auto" role="img" aria-label="Lean Arena team topology and shared ledger">
+  <style>
+    .svg-bg { fill: var(--bg, #120d05); }
+    .box { fill: var(--hl, #1b1408); stroke: var(--rule, #2e2412); stroke-width: 1.5; }
+    .box-accent { fill: var(--hl, #1b1408); stroke: var(--accent, #ffb347); stroke-width: 1.75; }
+    .box-soft { fill: var(--bg, #120d05); stroke: var(--rule, #2e2412); stroke-width: 1.25; }
+    .t-title { fill: var(--accent, #ffb347); font-family: 'Monaspace Neon', ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; }
+    .t-bright { fill: var(--amber-bright, #ffd085); font-family: 'Monaspace Neon', ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; }
+    .t-ink { fill: var(--ink, #e6c391); font-family: 'Monaspace Neon', ui-monospace, Menlo, Consolas, monospace; font-size: 11px; }
+    .t-dim { fill: var(--dim, #8f7347); font-family: 'Monaspace Neon', ui-monospace, Menlo, Consolas, monospace; font-size: 10px; }
+    .wire { stroke: var(--dim, #8f7347); stroke-width: 1.5; fill: none; }
+    .wire-accent { stroke: var(--accent, #ffb347); stroke-width: 1.75; fill: none; }
+    .wire-dash { stroke: var(--rule, #2e2412); stroke-width: 1.25; stroke-dasharray: 4 3; fill: none; }
+    .interactive { cursor: pointer; }
+    .interactive:hover .box,
+    .interactive:hover .box-accent,
+    .interactive:hover .box-soft { stroke: var(--amber-bright, #ffd085); }
+    .interactive.is-active .box,
+    .interactive.is-active .box-accent,
+    .interactive.is-active .box-soft { stroke: var(--amber-bright, #ffd085); stroke-width: 2.25; fill: var(--bg, #120d05); }
+  </style>
+
+  <defs>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--dim, #8f7347)" />
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--accent, #ffb347)" />
+    </marker>
+  </defs>
+
+  <rect class="svg-bg" x="0" y="0" width="960" height="400" rx="4" />
+
+  <text class="t-dim" x="24" y="28">TEAM &amp; ONE LEDGER · SOL ORCHESTRATOR + 5 DEEPSEEK SLOTS ON SHARED INFRA</text>
+  <line x1="24" y1="38" x2="936" y2="38" stroke="var(--rule, #2e2412)" stroke-width="1" />
+
+  <!-- Top: GPT-6.1 Sol -->
+  <g class="interactive" data-slot="sol" tabindex="0">
+    <rect class="box-accent" x="220" y="54" width="520" height="68" rx="4" />
+    <text class="t-title" x="480" y="77" text-anchor="middle">GPT-6.1 Sol (Orchestrator)</text>
+    <text class="t-ink" x="480" y="96" text-anchor="middle">Reads 40k packet · dispatches islands · enforces gaps</text>
+    <text class="t-dim" x="480" y="112" text-anchor="middle">Can also compile &amp; prune directly on Candidate Graph</text>
+  </g>
+
+  <!-- Bus from Sol down to 5 worker slots -->
+  <line class="wire-accent" x1="480" y1="122" x2="480" y2="144" />
+  <line class="wire-accent" x1="108" y1="144" x2="852" y2="144" />
+  <line class="wire-accent" x1="108" y1="144" x2="108" y2="162" marker-end="url(#arr-a)" />
+  <line class="wire-accent" x1="294" y1="144" x2="294" y2="162" marker-end="url(#arr-a)" />
+  <line class="wire-accent" x1="480" y1="144" x2="480" y2="162" marker-end="url(#arr-a)" />
+  <line class="wire-accent" x1="666" y1="144" x2="666" y2="162" marker-end="url(#arr-a)" />
+  <line class="wire-accent" x1="852" y1="144" x2="852" y2="162" marker-end="url(#arr-a)" />
+
+  <!-- 4 Worker slots + 1 Merge slot -->
+  <g class="interactive" data-slot="trim" tabindex="0">
+    <rect class="box" x="24" y="164" width="168" height="80" rx="4" />
+    <text class="t-bright" x="108" y="186" text-anchor="middle">trim</text>
+    <text class="t-dim" x="108" y="203" text-anchor="middle">DeepSeek worker 1</text>
+    <text class="t-ink" x="108" y="220" text-anchor="middle">Dead steps, simp</text>
+    <text class="t-dim" x="108" y="234" text-anchor="middle">safe local cleanup</text>
+  </g>
+
+  <g class="interactive" data-slot="token-island" tabindex="0">
+    <rect class="box" x="210" y="164" width="168" height="80" rx="4" />
+    <text class="t-bright" x="294" y="186" text-anchor="middle">token island</text>
+    <text class="t-dim" x="294" y="203" text-anchor="middle">DeepSeek worker 2</text>
+    <text class="t-ink" x="294" y="220" text-anchor="middle">Compact lemmas,</text>
+    <text class="t-dim" x="294" y="234" text-anchor="middle">cut token weight</text>
+  </g>
+
+  <g class="interactive" data-slot="hb-island" tabindex="0">
+    <rect class="box" x="396" y="164" width="168" height="80" rx="4" />
+    <text class="t-bright" x="480" y="186" text-anchor="middle">heartbeat island</text>
+    <text class="t-dim" x="480" y="203" text-anchor="middle">DeepSeek worker 3</text>
+    <text class="t-ink" x="480" y="220" text-anchor="middle">Cut heavy tactics</text>
+    <text class="t-dim" x="480" y="234" text-anchor="middle">aesop / omega / simp</text>
+  </g>
+
+  <g class="interactive" data-slot="family-island" tabindex="0">
+    <rect class="box" x="582" y="164" width="168" height="80" rx="4" />
+    <text class="t-bright" x="666" y="186" text-anchor="middle">family island</text>
+    <text class="t-dim" x="666" y="203" text-anchor="middle">DeepSeek worker 4</text>
+    <text class="t-ink" x="666" y="220" text-anchor="middle">Alternative proof</text>
+    <text class="t-dim" x="666" y="234" text-anchor="middle">strategy / rewrite</text>
+  </g>
+
+  <g class="interactive" data-slot="merge" tabindex="0">
+    <rect class="box-accent" x="768" y="164" width="168" height="80" rx="4" />
+    <text class="t-title" x="852" y="186" text-anchor="middle">merge</text>
+    <text class="t-dim" x="852" y="203" text-anchor="middle">DeepSeek slot 5</text>
+    <text class="t-ink" x="852" y="220" text-anchor="middle">Splice best proofs</text>
+    <text class="t-dim" x="852" y="234" text-anchor="middle">across islands</text>
+  </g>
+
+  <!-- Shared bus below workers to 3 shared pillars -->
+  <line class="wire" x1="108" y1="244" x2="108" y2="266" />
+  <line class="wire" x1="294" y1="244" x2="294" y2="266" />
+  <line class="wire" x1="480" y1="244" x2="480" y2="266" />
+  <line class="wire" x1="666" y1="244" x2="666" y2="266" />
+  <line class="wire" x1="852" y1="244" x2="852" y2="266" />
+  <line class="wire" x1="108" y1="266" x2="852" y2="266" />
+
+  <line class="wire" x1="174" y1="266" x2="174" y2="288" marker-end="url(#arr-d)" />
+  <line class="wire" x1="480" y1="266" x2="480" y2="288" marker-end="url(#arr-d)" />
+  <line class="wire-accent" x1="786" y1="266" x2="786" y2="288" marker-end="url(#arr-a)" />
+
+  <!-- Bottom 3 shared infrastructure pillars -->
+  <g class="interactive" data-slot="lean-service" tabindex="0">
+    <rect class="box-soft" x="24" y="290" width="292" height="86" rx="4" />
+    <text class="t-title" x="38" y="313">Warm Lean Service</text>
+    <text class="t-ink" x="38" y="332">Single persistent Lean 4 worker</text>
+    <text class="t-dim" x="38" y="349">Pre-loaded Mathlib imports</text>
+    <text class="t-dim" x="38" y="365">Exact tokens + heartbeats per compile</text>
+  </g>
+
+  <g class="interactive" data-slot="candidate-graph" tabindex="0">
+    <rect class="box-soft" x="334" y="290" width="292" height="86" rx="4" />
+    <text class="t-title" x="348" y="313">One Candidate Graph</text>
+    <text class="t-ink" x="348" y="332">Shared DAG of every compile node</text>
+    <text class="t-dim" x="348" y="349">Parent links + island provenance</text>
+    <text class="t-dim" x="348" y="365">All slots read/branch from best nodes</text>
+  </g>
+
+  <g class="interactive" data-slot="ledger" tabindex="0">
+    <rect class="box-accent" x="644" y="290" width="292" height="86" rx="4" />
+    <text class="t-title" x="658" y="313">Shared Settled-Cost Ledger</text>
+    <text class="t-bright" x="658" y="332">$2.50 hard cap (Sol + all 5 slots)</text>
+    <text class="t-dim" x="658" y="349">5-turn gap rule (pause idle lead)</text>
+    <text class="t-dim" x="658" y="365">4-turn stale-island eviction rule</text>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+{{- $title := .Get "title" | default "Note" -}}
+<aside class="callout">
+  <div class="callout-kicker">{{ $title }}</div>
+  <div>{{ .Inner | markdownify }}</div>
+</aside>

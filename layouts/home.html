@@ -23,7 +23,7 @@
 {{ range $essays.ByWeight }}
 <div class="rec">
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="st">[{{ .Params.status }}]</span></h2>
-  <p class="claim"><b>claim:</b> {{ .Params.claim }}</p>
+  {{ with .Params.claim }}<p class="claim"><b>claim:</b> {{ . }}</p>{{ end }}
 </div>
 {{ end }}
 <p class="prompt"><span class="u">hrushikesh@site</span>:~$ <span class="cursor"></span></p>

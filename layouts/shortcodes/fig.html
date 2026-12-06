@@ -1,0 +1,14 @@
+{{- $src := .Get "src" -}}
+{{- $num := .Get "num" -}}
+{{- $base := .Page.Params.figures -}}
+{{- if not $num }}{{ errorf "fig shortcode in %s: num is required" .Page.File.Path }}{{ end -}}
+{{- if not $base }}{{ errorf "fig shortcode in %s: set the figures front-matter param" .Page.File.Path }}{{ end -}}
+{{- $caption := .Get "caption" | default $src -}}
+{{- $url := printf "%s/%s" (strings.TrimSuffix "/" $base) $src | relURL -}}
+<figure class="essay-fig">
+  <iframe class="essay-fig-frame" src="{{ $url }}" loading="lazy" scrolling="no" title="{{ $num }}: {{ $caption }}"></iframe>
+  <figcaption>
+    <span><strong>{{ $num }}:</strong> {{ $caption }}</span>
+    <a href="{{ $url }}" target="_blank" rel="noopener">open full-screen ↗</a>
+  </figcaption>
+</figure>

@@ -1,0 +1,365 @@
+/* ==========================================================================
+   Amber Phosphor — shared design tokens & base styles for F2–F8
+   Figure tokens. Base tokens must match the :root blocks in assets/css/main.css; --amber-* and --card-bg are figure-only.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Monaspace Neon';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/MonaspaceNeon-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Monaspace Neon';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/MonaspaceNeon-Bold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Monaspace Neon';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/MonaspaceNeon-Italic.woff2') format('woff2');
+}
+
+/* ---- Dark Amber (default) ---- */
+:root {
+  --bg: #120d05;
+  --ink: #e6c391;
+  --dim: #8f7347;
+  --accent: #ffb347;
+  --rule: #2e2412;
+  --hl: #1b1408;
+  --glow: 0 0 7px rgba(255, 179, 71, 0.4);
+  --scan: 0.06;
+  --vignette: 0;
+
+  /* Derived Amber Phosphor semantic palette */
+  --amber-bright: #ffd085;
+  --amber-mid: #e69d35;
+  --amber-muted: #9a7438;
+  --amber-faint: #4a381b;
+  --amber-err: #d96b38;
+  --amber-err-bg: rgba(217, 107, 56, 0.12);
+  --amber-hi-bg: rgba(255, 179, 71, 0.11);
+  --card-bg: #161006;
+}
+
+/* ---- Light Teletype Paper ---- */
+:root[data-theme="light"] {
+  --bg: #f5eede;
+  --ink: #4a3a20;
+  --dim: #8c7a5a;
+  --accent: #9a5b00;
+  --rule: #e0d6bd;
+  --hl: #ece4cf;
+  --glow: none;
+  --scan: 0;
+  --vignette: 0;
+
+  --amber-bright: #734000;
+  --amber-mid: #b56c00;
+  --amber-muted: #8c7a5a;
+  --amber-faint: #d8cba6;
+  --amber-err: #a83c14;
+  --amber-err-bg: rgba(168, 60, 20, 0.08);
+  --amber-hi-bg: rgba(154, 91, 0, 0.09);
+  --card-bg: #efe6d0;
+}
+
+/* ---- Full CRT Amber ---- */
+:root[data-crt="on"] {
+  --bg: #0d0903;
+  --ink: #ecc084;
+  --dim: #8a6c3c;
+  --accent: #ffab2e;
+  --rule: #332507;
+  --hl: #181004;
+  --glow: 0 0 10px rgba(255, 171, 46, 0.65);
+  --scan: 0.2;
+  --vignette: 1;
+
+  --amber-bright: #ffda94;
+  --amber-mid: #ffab2e;
+  --amber-muted: #9e7738;
+  --amber-faint: #3d2b0b;
+  --amber-err: #e8723a;
+  --amber-err-bg: rgba(232, 114, 58, 0.14);
+  --amber-hi-bg: rgba(255, 171, 46, 0.14);
+  --card-bg: #120c04;
+}
+
+:root[data-theme="light"][data-crt="on"] {
+  --bg: #eee3c8;
+  --ink: #463415;
+  --dim: #83714c;
+  --accent: #8a5200;
+  --rule: #d8cba6;
+  --hl: #e2d7b8;
+  --glow: none;
+  --scan: 0.05;
+  --vignette: 1;
+
+  --amber-bright: #734000;
+  --amber-mid: #b56c00;
+  --amber-muted: #8c7a5a;
+  --amber-faint: #d8cba6;
+  --amber-err: #a83c14;
+  --amber-err-bg: rgba(168, 60, 20, 0.08);
+  --amber-hi-bg: rgba(154, 91, 0, 0.09);
+  --card-bg: #efe6d0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Monaspace Neon', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  font-feature-settings: "calt" 1, "liga" 1;
+  font-size: 14px;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* CRT overlays */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, var(--scan)) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 49;
+  opacity: var(--vignette);
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+:root[data-theme="light"] body::before {
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(90, 70, 20, 0.22) 100%);
+}
+
+.fig-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.fig-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.fig-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+.fig-sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--dim);
+}
+
+.fig-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+button.ap-btn,
+.ap-chip {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  color: var(--dim);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.74rem;
+  padding: 0.28rem 0.62rem;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+}
+
+button.ap-btn:hover,
+.ap-chip:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+button.ap-btn[aria-pressed="true"],
+.ap-chip[aria-pressed="true"],
+button.ap-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+button.ap-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ap-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.ap-grp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ap-lbl {
+  font-size: 0.74rem;
+  color: var(--dim);
+  margin-right: 0.2rem;
+}
+
+.ap-stage {
+  border: 1px solid var(--rule);
+  background: var(--card-bg);
+  padding: 0.85rem;
+  position: relative;
+}
+
+.ap-tip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  box-shadow: var(--glow);
+  color: var(--ink);
+  padding: 0.45rem 0.65rem;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  max-width: 310px;
+  display: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.ap-tip b {
+  color: var(--accent);
+}
+
+.fig-load-error {
+  color: var(--amber-err);
+  margin: 0;
+}
+
+.ap-caption {
+  margin: 0.65rem 0 0;
+  font-size: 0.76rem;
+  color: var(--dim);
+}
+
+.ap-detail {
+  margin-top: 0.85rem;
+  border: 1px solid var(--rule);
+  background: var(--hl);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  :root,
+  :root[data-theme="light"],
+  :root[data-crt="on"] {
+    --bg: #ffffff;
+    --ink: #1a1408;
+    --dim: #5f5646;
+    --accent: #4a3000;
+    --rule: #c9c2b0;
+    --hl: #f3efe4;
+    --glow: none;
+    --scan: 0;
+    --vignette: 0;
+    --card-bg: #ffffff;
+  }
+  body::before,
+  body::after,
+  .fig-ctl {
+    display: none !important;
+  }
+}
+
+/* ---- Embedded iframe overrides ---- */
+html.in-iframe,
+html.in-iframe body {
+  overflow: hidden !important;
+  min-height: 0 !important;
+}
+html.in-iframe .fig-ctl {
+  display: none !important;
+}
+html.in-iframe .fig-wrap {
+  max-width: 100% !important;
+  padding: 0.9rem 1rem !important;
+  overflow-x: hidden !important;
+}
+
+/* ---- Amber Phosphor scrollbars ---- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--amber-faint, var(--rule)) var(--bg);
+}
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+*::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--amber-faint, var(--rule));
+  border-radius: 3px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}

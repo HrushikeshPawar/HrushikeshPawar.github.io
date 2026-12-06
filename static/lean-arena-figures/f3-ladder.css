@@ -1,0 +1,279 @@
+/* F3 Version Ladder — Clean Amber Phosphor Oscilloscope Trace */
+
+.f3-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.74rem;
+  color: var(--dim);
+}
+
+.f3-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.f3-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--accent);
+}
+
+.f3-swatch.luna {
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.f3-swatch.qwen {
+  border-radius: 2px;
+  transform: rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: var(--amber-bright);
+  border-color: var(--amber-bright);
+}
+
+.f3-swatch.naive {
+  width: 16px;
+  height: 0;
+  border: none;
+  border-top: 2px dashed var(--amber-bright);
+}
+
+.f3-swatch.warmup {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--amber-bright);
+}
+
+#f3-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.f3-axis text {
+  fill: var(--dim);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.f3-axis path,
+.f3-axis line {
+  stroke: var(--rule);
+}
+
+.f3-grid line {
+  stroke: var(--rule);
+  stroke-dasharray: 2, 3;
+  opacity: 0.55;
+}
+
+.f3-grid path {
+  display: none;
+}
+
+.f3-axis-title {
+  fill: var(--dim);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.f3-baseline {
+  stroke: var(--amber-bright);
+  stroke-width: 1.6;
+  stroke-dasharray: 5, 4;
+  opacity: 0.85;
+}
+
+.f3-baseline-lbl {
+  fill: var(--amber-bright);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.f3-path {
+  fill: none;
+  stroke: var(--amber-mid);
+  stroke-width: 2;
+  opacity: 0.85;
+}
+
+.f3-path-bridge {
+  fill: none;
+  stroke: var(--amber-mid);
+  stroke-width: 1.75;
+  stroke-dasharray: 4, 4;
+  opacity: 0.7;
+}
+
+.f3-path-warmup {
+  fill: none;
+  stroke: var(--amber-bright);
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 4px var(--accent));
+}
+
+:root[data-theme="light"] .f3-path-warmup {
+  filter: none;
+}
+
+.f3-stem {
+  stroke: var(--rule);
+  stroke-width: 1;
+  stroke-dasharray: 2, 2;
+}
+
+.f3-node {
+  cursor: pointer;
+}
+
+.f3-mark {
+  transition: stroke-width 0.12s ease;
+}
+
+.f3-node:hover .f3-mark,
+.f3-node.is-selected .f3-mark {
+  stroke-width: 2.5;
+}
+
+.f3-halo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.f3-node.is-selected .f3-halo {
+  opacity: 0.9;
+}
+
+.f3-score-lbl {
+  fill: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.f3-rank-lbl {
+  fill: var(--amber-bright);
+  font-family: inherit;
+  font-size: 10px;
+  pointer-events: none;
+}
+
+/* Clean top-rail scope brackets & subtle divider */
+.f3-scope-divider {
+  stroke: var(--rule);
+  stroke-width: 1;
+  stroke-dasharray: 3, 4;
+  opacity: 0.7;
+}
+
+.f3-bracket-line {
+  fill: none;
+  stroke: var(--dim);
+  stroke-width: 1;
+  opacity: 0.75;
+}
+
+.f3-bracket-line.is-warmup {
+  stroke: var(--accent);
+  opacity: 0.85;
+}
+
+.f3-bracket-lbl {
+  fill: var(--dim);
+  font-family: inherit;
+  font-size: 10.5px;
+}
+
+.f3-bracket-lbl.is-warmup {
+  fill: var(--amber-bright);
+  font-weight: 700;
+}
+
+.f3-v5-tag {
+  fill: var(--dim);
+  font-family: inherit;
+  font-size: 10px;
+  font-style: italic;
+}
+
+.f3-electron-head {
+  fill: var(--amber-bright);
+  stroke: var(--bg);
+  stroke-width: 1.2;
+}
+
+/* Detail panel */
+.f3-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.4rem;
+}
+
+.f3-detail-title {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.f3-detail-meta {
+  color: var(--dim);
+  font-size: 0.74rem;
+}
+
+.f3-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+  margin-bottom: 0.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.f3-metric-k {
+  color: var(--dim);
+}
+
+.f3-metric-v {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.f3-kv {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+}
+
+.f3-kv dt {
+  color: var(--dim);
+}
+
+.f3-kv dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .f3-kv {
+    grid-template-columns: 1fr;
+  }
+}

@@ -18,7 +18,7 @@ The paper covers the system. This series covers the rest, in two parts.
 
 ## Posts
 
-1. **Building the harness.** What the arena asks for, what I built, how the harness changed from version to version, and which ideas worked and which didn't. *(coming soon)*
+1. [**Don't Let the Agent Guess (Building the harness).**](/essays/dont-let-the-agent-guess/) What the arena asks for, what I built, how the harness changed from version to version, and which ideas worked and which didn't.
 2. **Looking back.** What other teams did, where my entry fell short, and what I would do differently next time. *(coming soon)*
 
 *This page will link each post as it goes up.*

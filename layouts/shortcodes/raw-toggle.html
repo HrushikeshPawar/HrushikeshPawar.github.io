@@ -1,0 +1,13 @@
+{{- $summary := .Get "summary" | default "Show raw packet text" -}}
+{{- $parts := split .Inner "===RAW===" -}}
+{{- $formatted := index $parts 0 -}}
+{{- $raw := cond (gt (len $parts) 1) (index $parts 1 | strings.TrimSpace) "" -}}
+<div class="raw-toggle">
+  <div class="raw-formatted">{{ $formatted | markdownify }}</div>
+  {{- if $raw }}
+  <details class="raw-details">
+    <summary>{{ $summary }}</summary>
+    <pre class="raw-pre">{{ $raw }}</pre>
+  </details>
+  {{- end }}
+</div>

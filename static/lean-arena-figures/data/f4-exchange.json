@@ -1,0 +1,595 @@
+{
+  "count": 59,
+  "problems": [
+    {
+      "name": "Core.InitsUpdatesComm",
+      "short": "InitsUpdatesComm",
+      "project": "strata",
+      "ref_tokens": 224,
+      "ref_hb": 4021,
+      "hb_per_token": 17.95,
+      "tok_per_1k_hb": 55.71,
+      "hero": "Core.InitsUpdatesComm (Day 0)"
+    },
+    {
+      "name": "Lambda.denote_suffix_irrel",
+      "short": "denote_suffix_irrel",
+      "project": "strata",
+      "ref_tokens": 904,
+      "ref_hb": 4025,
+      "hb_per_token": 4.45,
+      "tok_per_1k_hb": 224.6,
+      "hero": null
+    },
+    {
+      "name": "Lambda.denote_Denotes",
+      "short": "denote_Denotes",
+      "project": "strata",
+      "ref_tokens": 931,
+      "ref_hb": 10911,
+      "hb_per_token": 11.72,
+      "tok_per_1k_hb": 85.33,
+      "hero": null
+    },
+    {
+      "name": "Lambda.callOfLFunc_eraseMetadata_congr",
+      "short": "callOfLFunc_eraseMetadata_congr",
+      "project": "strata",
+      "ref_tokens": 291,
+      "ref_hb": 21250,
+      "hb_per_token": 73.02,
+      "tok_per_1k_hb": 13.69,
+      "hero": null
+    },
+    {
+      "name": "Lambda.liftBVars_typeCheck",
+      "short": "liftBVars_typeCheck",
+      "project": "strata",
+      "ref_tokens": 209,
+      "ref_hb": 17566,
+      "hb_per_token": 84.05,
+      "tok_per_1k_hb": 11.9,
+      "hero": null
+    },
+    {
+      "name": "Lambda.liftBVars_denote",
+      "short": "liftBVars_denote",
+      "project": "strata",
+      "ref_tokens": 972,
+      "ref_hb": 8516,
+      "hb_per_token": 8.76,
+      "tok_per_1k_hb": 114.14,
+      "hero": null
+    },
+    {
+      "name": "Lambda.LExpr.typeCheck_to_HasTypeA",
+      "short": "typeCheck_to_HasTypeA",
+      "project": "strata",
+      "ref_tokens": 429,
+      "ref_hb": 7091,
+      "hb_per_token": 16.53,
+      "tok_per_1k_hb": 60.5,
+      "hero": null
+    },
+    {
+      "name": "Lambda.callOfLFunc_constr_disjoint_denote",
+      "short": "callOfLFunc_constr_disjoint_denote",
+      "project": "strata",
+      "ref_tokens": 968,
+      "ref_hb": 6921,
+      "hb_per_token": 7.15,
+      "tok_per_1k_hb": 139.86,
+      "hero": null
+    },
+    {
+      "name": "Lambda.denote_replaceMetadata",
+      "short": "denote_replaceMetadata",
+      "project": "strata",
+      "ref_tokens": 938,
+      "ref_hb": 7016,
+      "hb_per_token": 7.48,
+      "tok_per_1k_hb": 133.69,
+      "hero": null
+    },
+    {
+      "name": "Lambda.denote_ext",
+      "short": "denote_ext",
+      "project": "strata",
+      "ref_tokens": 1200,
+      "ref_hb": 4428,
+      "hb_per_token": 3.69,
+      "tok_per_1k_hb": 271.0,
+      "hero": null
+    },
+    {
+      "name": "FTheory.SU5.ChargeSpectrum.containsPhenoCompletionsOfMinimallyAllows_viableCompletions",
+      "short": "containsPhenoCompletionsOfMinimall",
+      "project": "physlib",
+      "ref_tokens": 4,
+      "ref_hb": 64055,
+      "hb_per_token": 16013.75,
+      "tok_per_1k_hb": 0.06,
+      "hero": null
+    },
+    {
+      "name": "FTheory.SU5.ChargeSpectrum.isPhenoClosedQ5_viableCharges",
+      "short": "isPhenoClosedQ5_viableCharges",
+      "project": "physlib",
+      "ref_tokens": 12,
+      "ref_hb": 74045,
+      "hb_per_token": 6170.42,
+      "tok_per_1k_hb": 0.16,
+      "hero": "FTheory Q5 (kernel floor)"
+    },
+    {
+      "name": "FTheory.SU5.ChargeSpectrum.isPhenoClosedQ10_viableCharges",
+      "short": "isPhenoClosedQ10_viableCharges",
+      "project": "physlib",
+      "ref_tokens": 12,
+      "ref_hb": 79112,
+      "hb_per_token": 6592.67,
+      "tok_per_1k_hb": 0.15,
+      "hero": null
+    },
+    {
+      "name": "PauliMatrix.pauliContrDown_mul_pauliContr_mul_pauliContrDown",
+      "short": "pauliContrDown_mul_pauliContr_mul_",
+      "project": "physlib",
+      "ref_tokens": 181,
+      "ref_hb": 212288,
+      "hb_per_token": 1172.86,
+      "tok_per_1k_hb": 0.85,
+      "hero": "Pauli (statement floor)"
+    },
+    {
+      "name": "PauliMatrix.pauliContr_mul_pauliContrDown_mul_pauliContr",
+      "short": "pauliContr_mul_pauliContrDown_mul_",
+      "project": "physlib",
+      "ref_tokens": 183,
+      "ref_hb": 136440,
+      "hb_per_token": 745.57,
+      "tok_per_1k_hb": 1.34,
+      "hero": null
+    },
+    {
+      "name": "Electromagnetism.ElectromagneticPotential.time_deriv_time_deriv_electricField_of_isExtrema",
+      "short": "time_deriv_time_deriv_electricFiel",
+      "project": "physlib",
+      "ref_tokens": 1372,
+      "ref_hb": 23499,
+      "hb_per_token": 17.13,
+      "tok_per_1k_hb": 58.39,
+      "hero": "EM (~58 tok / 1k HB)"
+    },
+    {
+      "name": "FieldSpecification.WickAlgebra.ι_timeOrderF_superCommuteF_eq_time",
+      "short": "ι_timeOrderF_superCommuteF_eq_time",
+      "project": "physlib",
+      "ref_tokens": 1217,
+      "ref_hb": 35785,
+      "hb_per_token": 29.4,
+      "tok_per_1k_hb": 34.01,
+      "hero": null
+    },
+    {
+      "name": "fundamental_theorem_of_variational_calculus'",
+      "short": "fundamental_theorem_of_variational",
+      "project": "physlib",
+      "ref_tokens": 851,
+      "ref_hb": 10163,
+      "hb_per_token": 11.94,
+      "tok_per_1k_hb": 83.74,
+      "hero": null
+    },
+    {
+      "name": "HermitianMat.inv_convex",
+      "short": "inv_convex",
+      "project": "physlib",
+      "ref_tokens": 1025,
+      "ref_hb": 212771,
+      "hb_per_token": 207.58,
+      "tok_per_1k_hb": 4.82,
+      "hero": null
+    },
+    {
+      "name": "cauchyBinet",
+      "short": "cauchyBinet",
+      "project": "physlib",
+      "ref_tokens": 1200,
+      "ref_hb": 143422,
+      "hb_per_token": 119.52,
+      "tok_per_1k_hb": 8.37,
+      "hero": null
+    },
+    {
+      "name": "Cslib.LambdaCalculus.LocallyNameless.Fsub.Typing.progress",
+      "short": "progress",
+      "project": "cslib",
+      "ref_tokens": 408,
+      "ref_hb": 59698,
+      "hb_per_token": 146.32,
+      "tok_per_1k_hb": 6.83,
+      "hero": "Fsub progress"
+    },
+    {
+      "name": "Cslib.SKI.parallelReduction_diamond",
+      "short": "parallelReduction_diamond",
+      "project": "cslib",
+      "ref_tokens": 407,
+      "ref_hb": 1382,
+      "hb_per_token": 3.4,
+      "tok_per_1k_hb": 294.5,
+      "hero": null
+    },
+    {
+      "name": "Cslib.CCS.bisimilarity_congr_choice",
+      "short": "bisimilarity_congr_choice",
+      "project": "cslib",
+      "ref_tokens": 251,
+      "ref_hb": 3871,
+      "hb_per_token": 15.42,
+      "tok_per_1k_hb": 64.84,
+      "hero": null
+    },
+    {
+      "name": "Cslib.LambdaCalculus.LocallyNameless.Fsub.Typing.preservation",
+      "short": "preservation",
+      "project": "cslib",
+      "ref_tokens": 391,
+      "ref_hb": 38105,
+      "hb_per_token": 97.46,
+      "tok_per_1k_hb": 10.26,
+      "hero": "Fsub preservation"
+    },
+    {
+      "name": "Cslib.FLP.PseudoConsensus.of_consensus",
+      "short": "of_consensus",
+      "project": "cslib",
+      "ref_tokens": 433,
+      "ref_hb": 11578,
+      "hb_per_token": 26.74,
+      "tok_per_1k_hb": 37.4,
+      "hero": null
+    },
+    {
+      "name": "Cslib.Automata.NA.Buchi.buchiFamily_saturation",
+      "short": "buchiFamily_saturation",
+      "project": "cslib",
+      "ref_tokens": 623,
+      "ref_hb": 56897,
+      "hb_per_token": 91.33,
+      "tok_per_1k_hb": 10.95,
+      "hero": null
+    },
+    {
+      "name": "Cslib.FLP.OnePseudoConsensus.nonUniform_step",
+      "short": "nonUniform_step",
+      "project": "cslib",
+      "ref_tokens": 368,
+      "ref_hb": 32853,
+      "hb_per_token": 89.27,
+      "tok_per_1k_hb": 11.2,
+      "hero": null
+    },
+    {
+      "name": "Cslib.LTS.OmegaExecution.flatten_execution",
+      "short": "flatten_execution",
+      "project": "cslib",
+      "ref_tokens": 312,
+      "ref_hb": 27587,
+      "hb_per_token": 88.42,
+      "tok_per_1k_hb": 11.31,
+      "hero": null
+    },
+    {
+      "name": "Cslib.FLP.CanReachVia.subset_inp",
+      "short": "subset_inp",
+      "project": "cslib",
+      "ref_tokens": 364,
+      "ref_hb": 29322,
+      "hb_per_token": 80.55,
+      "tok_per_1k_hb": 12.41,
+      "hero": null
+    },
+    {
+      "name": "Cslib.LambdaCalculus.LocallyNameless.Untyped.Term.parallel_diamond",
+      "short": "parallel_diamond",
+      "project": "cslib",
+      "ref_tokens": 519,
+      "ref_hb": 8529,
+      "hb_per_token": 16.43,
+      "tok_per_1k_hb": 60.85,
+      "hero": null
+    },
+    {
+      "name": "Binius.BinaryBasefold.fold_advances_evaluation_poly",
+      "short": "fold_advances_evaluation_poly",
+      "project": "arklib",
+      "ref_tokens": 1906,
+      "ref_hb": 45273,
+      "hb_per_token": 23.75,
+      "tok_per_1k_hb": 42.1,
+      "hero": null
+    },
+    {
+      "name": "Binius.BinaryBasefold.fiberwise_dist_lt_imp_dist_lt_unique_decoding_radius",
+      "short": "fiberwise_dist_lt_imp_dist_lt_uniq",
+      "project": "arklib",
+      "ref_tokens": 1463,
+      "ref_hb": 15645,
+      "hb_per_token": 10.69,
+      "tok_per_1k_hb": 93.51,
+      "hero": null
+    },
+    {
+      "name": "Combine.master_lemma",
+      "short": "master_lemma",
+      "project": "arklib",
+      "ref_tokens": 546,
+      "ref_hb": 189939,
+      "hb_per_token": 347.87,
+      "tok_per_1k_hb": 2.87,
+      "hero": null
+    },
+    {
+      "name": "JohnsonBound.johnson_bound_alphabet_free",
+      "short": "johnson_bound_alphabet_free",
+      "project": "arklib",
+      "ref_tokens": 2440,
+      "ref_hb": 84181,
+      "hb_per_token": 34.5,
+      "tok_per_1k_hb": 28.99,
+      "hero": null
+    },
+    {
+      "name": "ProximityToRS.dir_close_of_many_close_pts",
+      "short": "dir_close_of_many_close_pts",
+      "project": "arklib",
+      "ref_tokens": 5128,
+      "ref_hb": 105861,
+      "hb_per_token": 20.64,
+      "tok_per_1k_hb": 48.44,
+      "hero": null
+    },
+    {
+      "name": "ProximityGap.RS_exists_nonzero_kernelVec_of_det_eq_zero_natDegree_le_one",
+      "short": "RS_exists_nonzero_kernelVec_of_det",
+      "project": "arklib",
+      "ref_tokens": 2122,
+      "ref_hb": 163606,
+      "hb_per_token": 77.1,
+      "tok_per_1k_hb": 12.97,
+      "hero": null
+    },
+    {
+      "name": "ProximityGap.RS_jointAgreement_of_goodCoeffs_card_gt",
+      "short": "RS_jointAgreement_of_goodCoeffs_ca",
+      "project": "arklib",
+      "ref_tokens": 5538,
+      "ref_hb": 60926,
+      "hb_per_token": 11.0,
+      "tok_per_1k_hb": 90.9,
+      "hero": null
+    },
+    {
+      "name": "Sumcheck.Spec.SingleRound.Simple.reduction_perfectCompleteness",
+      "short": "reduction_perfectCompleteness",
+      "project": "arklib",
+      "ref_tokens": 1426,
+      "ref_hb": 44263,
+      "hb_per_token": 31.04,
+      "tok_per_1k_hb": 32.22,
+      "hero": null
+    },
+    {
+      "name": "ps_coprime_case_constant",
+      "short": "ps_coprime_case_constant",
+      "project": "arklib",
+      "ref_tokens": 1105,
+      "ref_hb": 37691,
+      "hb_per_token": 34.11,
+      "tok_per_1k_hb": 29.32,
+      "hero": null
+    },
+    {
+      "name": "LeanPool.Erdos132ConvexK3.erlv_case12_other_d1_bone_impossible",
+      "short": "erlv_case12_other_d1_bone_impossib",
+      "project": "leanpool",
+      "ref_tokens": 2030,
+      "ref_hb": 49121,
+      "hb_per_token": 24.2,
+      "tok_per_1k_hb": 41.33,
+      "hero": null
+    },
+    {
+      "name": "CoxeterSystem.matsumoto_reduced_aux",
+      "short": "matsumoto_reduced_aux",
+      "project": "leanpool",
+      "ref_tokens": 1699,
+      "ref_hb": 3038,
+      "hb_per_token": 1.79,
+      "tok_per_1k_hb": 559.25,
+      "hero": null
+    },
+    {
+      "name": "Vlasov.transportedIntegral_continuousOn",
+      "short": "transportedIntegral_continuousOn",
+      "project": "leanpool",
+      "ref_tokens": 2413,
+      "ref_hb": 9703,
+      "hb_per_token": 4.02,
+      "tok_per_1k_hb": 248.69,
+      "hero": null
+    },
+    {
+      "name": "ZetaZeros.step1_double",
+      "short": "step1_double",
+      "project": "leanpool",
+      "ref_tokens": 2315,
+      "ref_hb": 12847,
+      "hb_per_token": 5.55,
+      "tok_per_1k_hb": 180.2,
+      "hero": null
+    },
+    {
+      "name": "LocalComplexGeometry.holomorphic_constant_rank",
+      "short": "holomorphic_constant_rank",
+      "project": "leanpool",
+      "ref_tokens": 1756,
+      "ref_hb": 53125,
+      "hb_per_token": 30.25,
+      "tok_per_1k_hb": 33.05,
+      "hero": null
+    },
+    {
+      "name": "LeanEval.Topology.ClassificationOfSurfaces.Moise.PartialTriangulation.exists_chartMatchingControlOn_of_metricSpace",
+      "short": "exists_chartMatchingControlOn_of_m",
+      "project": "leanpool",
+      "ref_tokens": 1645,
+      "ref_hb": 11221,
+      "hb_per_token": 6.82,
+      "tok_per_1k_hb": 146.6,
+      "hero": null
+    },
+    {
+      "name": "LeanEval.Topology.ClassificationOfSurfaces.Moise.PolygonalCircle.insertZero_nonadjacent_disjoint",
+      "short": "insertZero_nonadjacent_disjoint",
+      "project": "leanpool",
+      "ref_tokens": 1509,
+      "ref_hb": 5964,
+      "hb_per_token": 3.95,
+      "tok_per_1k_hb": 253.02,
+      "hero": null
+    },
+    {
+      "name": "IsoGraph.Canon.dfsNode_dom",
+      "short": "dfsNode_dom",
+      "project": "leanpool",
+      "ref_tokens": 2879,
+      "ref_hb": 4119,
+      "hb_per_token": 1.43,
+      "tok_per_1k_hb": 698.96,
+      "hero": null
+    },
+    {
+      "name": "FirstOrder.Language.schemaTruthStage_imp",
+      "short": "schemaTruthStage_imp",
+      "project": "leanpool",
+      "ref_tokens": 746,
+      "ref_hb": 194117,
+      "hb_per_token": 260.21,
+      "tok_per_1k_hb": 3.84,
+      "hero": null
+    },
+    {
+      "name": "RS.cechCount",
+      "short": "cechCount",
+      "project": "leanpool",
+      "ref_tokens": 911,
+      "ref_hb": 157353,
+      "hb_per_token": 172.73,
+      "tok_per_1k_hb": 5.79,
+      "hero": null
+    },
+    {
+      "name": "putnam_1964_a4",
+      "short": "putnam_1964_a4",
+      "project": "putnambench",
+      "ref_tokens": 1769,
+      "ref_hb": 111476,
+      "hb_per_token": 63.02,
+      "tok_per_1k_hb": 15.87,
+      "hero": null
+    },
+    {
+      "name": "putnam_1995_a3",
+      "short": "putnam_1995_a3",
+      "project": "putnambench",
+      "ref_tokens": 4085,
+      "ref_hb": 14130,
+      "hb_per_token": 3.46,
+      "tok_per_1k_hb": 289.1,
+      "hero": null
+    },
+    {
+      "name": "putnam_1988_a2",
+      "short": "putnam_1988_a2",
+      "project": "putnambench",
+      "ref_tokens": 2162,
+      "ref_hb": 58092,
+      "hb_per_token": 26.87,
+      "tok_per_1k_hb": 37.22,
+      "hero": "putnam_1988_a2 (1 tok = 26.9 HB)"
+    },
+    {
+      "name": "putnam_2001_b1",
+      "short": "putnam_2001_b1",
+      "project": "putnambench",
+      "ref_tokens": 3178,
+      "ref_hb": 50246,
+      "hb_per_token": 15.81,
+      "tok_per_1k_hb": 63.25,
+      "hero": null
+    },
+    {
+      "name": "putnam_1964_b2",
+      "short": "putnam_1964_b2",
+      "project": "putnambench",
+      "ref_tokens": 1754,
+      "ref_hb": 134499,
+      "hb_per_token": 76.68,
+      "tok_per_1k_hb": 13.04,
+      "hero": null
+    },
+    {
+      "name": "putnam_2007_a1",
+      "short": "putnam_2007_a1",
+      "project": "putnambench",
+      "ref_tokens": 5464,
+      "ref_hb": 528139,
+      "hb_per_token": 96.66,
+      "tok_per_1k_hb": 10.35,
+      "hero": null
+    },
+    {
+      "name": "putnam_1970_b5",
+      "short": "putnam_1970_b5",
+      "project": "putnambench",
+      "ref_tokens": 2134,
+      "ref_hb": 288949,
+      "hb_per_token": 135.4,
+      "tok_per_1k_hb": 7.39,
+      "hero": null
+    },
+    {
+      "name": "putnam_1968_a1",
+      "short": "putnam_1968_a1",
+      "project": "putnambench",
+      "ref_tokens": 1084,
+      "ref_hb": 60256,
+      "hb_per_token": 55.59,
+      "tok_per_1k_hb": 17.99,
+      "hero": null
+    },
+    {
+      "name": "putnam_1991_b1",
+      "short": "putnam_1991_b1",
+      "project": "putnambench",
+      "ref_tokens": 3313,
+      "ref_hb": 342800,
+      "hb_per_token": 103.47,
+      "tok_per_1k_hb": 9.66,
+      "hero": null
+    },
+    {
+      "name": "putnam_2019_a1",
+      "short": "putnam_2019_a1",
+      "project": "putnambench",
+      "ref_tokens": 2381,
+      "ref_hb": 3223854,
+      "hb_per_token": 1353.99,
+      "tok_per_1k_hb": 0.74,
+      "hero": null
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lean Arena architecture &amp; one-ledger team</title>
+  <link rel="stylesheet" href="amber-tokens.css">
+  <link rel="stylesheet" href="f7-architecture.css">
+  <script src="embed-bridge.js"></script>
+  <script src="fig-common.js"></script>
+</head>
+<body>
+  <div class="fig-wrap">
+    <header class="fig-head">
+      <div>
+        <h1 class="fig-title">Lean Arena pipeline &amp; one-ledger team</h1>
+        <p class="fig-sub">Deterministic 5-stage verification pipeline, 8-tool arena surface, and Sol + 5 DeepSeek slots</p>
+      </div>
+      <div class="fig-ctl" role="group" aria-label="Theme">
+        <button type="button" class="ap-btn" data-theme-btn="dark" aria-pressed="true">Dark</button>
+        <button type="button" class="ap-btn" data-theme-btn="light" aria-pressed="false">Light</button>
+        <button type="button" class="ap-btn" data-crt-btn aria-pressed="false">CRT</button>
+      </div>
+    </header>
+
+    <div class="ap-controls">
+      <div class="ap-grp" role="tablist" aria-label="Architecture view">
+        <button type="button" class="ap-btn" role="tab" id="tab-pipeline" data-view="pipeline" aria-selected="true" aria-pressed="true">Pipeline (5 Stages)</button>
+        <button type="button" class="ap-btn" role="tab" id="tab-team" data-view="team" aria-selected="false" aria-pressed="false">Team &amp; One Ledger</button>
+      </div>
+      <div class="ap-grp f7-quick-links">
+        <a class="ap-chip f7-svg-link" id="svg-raw-link" href="f7-pipeline.svg" target="_blank" rel="noopener">open standalone SVG ↗</a>
+      </div>
+    </div>
+
+    <div class="ap-stage f7-stage" id="svg-host" aria-live="polite">
+      <p class="f7-loading">Loading diagram…</p>
+    </div>
+
+    <div class="f7-chip-bar" id="chip-bar" aria-label="Quick inspect"></div>
+
+    <section class="ap-detail f7-detail" id="detail" aria-live="polite"></section>
+
+    <p class="ap-caption">
+      Standalone theme-aware SVGs: <code>f7-pipeline.svg</code> &amp; <code>f7-team.svg</code>. Click any stage, tool chip, or team slot to inspect its contract.
+    </p>
+  </div>
+
+  <script src="f7-architecture.js"></script>
+</body>
+</html>

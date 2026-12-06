@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version Ladder</title>
+<link rel="stylesheet" href="amber-tokens.css">
+<link rel="stylesheet" href="f3-ladder.css">
+<script src="embed-bridge.js"></script>
+<script src="fig-common.js"></script>
+</head>
+<body>
+<div class="fig-wrap">
+  <header class="fig-head">
+    <div>
+      <h1 class="fig-title">Version Ladder</h1>
+      <p class="fig-sub">Removing guesses one at a time: Day 0–v5 on Core.InitsUpdatesComm, extending to v6–v8e on the 15-problem warm-up</p>
+    </div>
+    <div class="fig-ctl" role="group" aria-label="Display theme">
+      <button type="button" class="ap-btn" data-theme-btn="dark" aria-pressed="true">Dark</button>
+      <button type="button" class="ap-btn" data-theme-btn="light" aria-pressed="false">Light</button>
+      <button type="button" class="ap-btn" data-crt-btn aria-pressed="false">CRT</button>
+    </div>
+  </header>
+
+  <div class="ap-controls">
+    <div class="ap-grp" role="group" aria-label="Ladder range">
+      <span class="ap-lbl">range:</span>
+      <button type="button" class="ap-btn" data-mode="v5" aria-pressed="true">Day 0–v5</button>
+      <button type="button" class="ap-btn" data-mode="extended" aria-pressed="false">+ Extend to v6–v8e</button>
+    </div>
+    <div class="f3-legend" id="f3-legend" aria-label="Legend"></div>
+  </div>
+
+  <div class="ap-stage" id="f3-stage">
+    <div id="f3-chart" role="img" aria-label="Version ladder chart showing score progression from Day 0 through v8e"></div>
+    <div class="ap-tip" id="f3-tip" role="tooltip"></div>
+  </div>
+
+  <p class="ap-caption" id="f3-caption"></p>
+
+  <section class="ap-detail" id="f3-detail" aria-live="polite"></section>
+</div>
+<script src="vendor/d3.v7.9.0.min.js"></script>
+<script src="f3-ladder.js"></script>
+</body>
+</html>

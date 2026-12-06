@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1: The loop, replayed</title>
+<meta name="description" content="One real Lean-arena run, beat by beat: what the agent said, what the harness measured, and how the proof changed.">
+<link rel="stylesheet" href="amber-tokens.css">
+<link rel="stylesheet" href="f1-loop.css">
+<script src="embed-bridge.js"></script>
+<script src="fig-common.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <p class="kicker">putnam_1988_a2 &middot; Sol orchestrator, DeepSeek workers &middot; 14.7 min &middot; $0.50 budget</p>
+    <h1>The loop, replayed</h1>
+    <p class="legend">Dotted numbers link to the step where the harness first reported them. Harness values count up or down as each step is replayed.</p>
+    <div class="topbar">
+      <span id="counter" class="counter" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <nav class="track" id="track" aria-label="Beats"></nav>
+
+  <section class="stage" id="stage" aria-label="Replay stage">
+    <div class="harness" id="harness" aria-label="Harness">
+      <div class="cell" data-k="tok"><p class="lab">Tokens</p><p class="v" id="v-tok">&nbsp;</p><p class="sub" id="s-tok"></p></div>
+      <div class="cell" data-k="hb"><p class="lab">Heartbeats</p><p class="v" id="v-hb">&nbsp;</p><p class="sub" id="s-hb"></p></div>
+      <div class="cell" data-k="score"><p class="lab">Score, this proof</p><p class="v" id="v-score">&nbsp;</p><p class="sub" id="s-score"></p></div>
+      <div class="cell best" data-k="best"><p class="lab">Best so far</p><p class="v" id="v-best">&nbsp;</p><p class="sub" id="s-best"></p></div>
+    </div>
+
+    <div class="cols">
+      <article class="pane said" id="said" aria-labelledby="said-h">
+        <header class="ph"><h2 id="said-h" class="label">What the agent said</h2><p class="meta" id="said-m"></p></header>
+        <div class="pb" id="said-b"></div>
+      </article>
+      <article class="pane reply" id="reply" aria-labelledby="reply-h">
+        <header class="ph"><h2 id="reply-h" class="label">What the harness said back</h2><p class="meta" id="reply-m"></p></header>
+        <div class="pb" id="reply-b"></div>
+      </article>
+      <article class="pane proof" id="proof" aria-labelledby="proof-h">
+        <header class="ph"><h2 id="proof-h" class="label">The Lean proof</h2><p class="meta" id="proof-m"></p></header>
+        <div class="pb" id="proof-b"></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="controls" role="group" aria-label="Replay controls">
+    <button type="button" id="prev" class="btn">&larr; Prev</button>
+    <button type="button" id="play" class="btn" aria-pressed="false">Play</button>
+    <button type="button" id="next" class="btn">Next &rarr;</button>
+    <span id="chip-slot" class="chip-slot"></span>
+    <span class="hint">Arrow keys step through the beats.</span>
+  </div>
+
+  <p class="foot">Source: data/putnam_1988_a2/f1-loop.json, curated from the run by curate_f1.py. Every quote is copied from a run file; nothing is paraphrased.</p>
+</main>
+<script src="f1-loop.js"></script>
+</body>
+</html>
