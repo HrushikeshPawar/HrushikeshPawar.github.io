@@ -1,0 +1,203 @@
+{
+  "total_commits": 893,
+  "days": [
+    {
+      "date": "2026-10-03",
+      "commits": 5,
+      "milestone": "Day 0",
+      "note": "Repo created; naive LLM 76.72"
+    },
+    {
+      "date": "2026-10-04",
+      "commits": 3,
+      "milestone": "v1",
+      "note": "luna-blank 33.33"
+    },
+    {
+      "date": "2026-10-05",
+      "commits": 2,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-06",
+      "commits": 45,
+      "milestone": "v5",
+      "note": "Scoring rule & HB rates in packet (81.76)"
+    },
+    {
+      "date": "2026-10-07",
+      "commits": 58,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-08",
+      "commits": 78,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-09",
+      "commits": 22,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-10",
+      "commits": 24,
+      "milestone": "v6",
+      "note": "Certified packet; first upload 84.41 (#4/27)"
+    },
+    {
+      "date": "2026-10-11",
+      "commits": 7,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-12",
+      "commits": 1,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-13",
+      "commits": 53,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-14",
+      "commits": 40,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-15",
+      "commits": 25,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-16",
+      "commits": 31,
+      "milestone": "v7",
+      "note": "Per-step prices & candidate graph (88.45, #7)"
+    },
+    {
+      "date": "2026-10-17",
+      "commits": 0,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-18",
+      "commits": 0,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-19",
+      "commits": 19,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-20",
+      "commits": 28,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-21",
+      "commits": 63,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-22",
+      "commits": 48,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-23",
+      "commits": 17,
+      "milestone": "v8",
+      "note": "Sol + DeepSeek islands on one ledger (90.63, #6)"
+    },
+    {
+      "date": "2026-10-24",
+      "commits": 24,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-25",
+      "commits": 2,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-26",
+      "commits": 0,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-27",
+      "commits": 0,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-28",
+      "commits": 110,
+      "milestone": "v9",
+      "note": "Code mode & idea board"
+    },
+    {
+      "date": "2026-10-29",
+      "commits": 15,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-30",
+      "commits": 35,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-10-31",
+      "commits": 18,
+      "milestone": "v10",
+      "note": "Final core + gap rule + 27 strategy cards"
+    },
+    {
+      "date": "2026-11-01",
+      "commits": 50,
+      "milestone": "Campaign",
+      "note": "47 new problems released (60 total)"
+    },
+    {
+      "date": "2026-11-02",
+      "commits": 15,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-11-03",
+      "commits": 32,
+      "milestone": null,
+      "note": null
+    },
+    {
+      "date": "2026-11-04",
+      "commits": 23,
+      "milestone": "Submit",
+      "note": "Search-index fix; 82.65 expected local"
+    }
+  ]
+}

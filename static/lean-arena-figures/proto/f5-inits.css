@@ -1,0 +1,210 @@
+/* F5 — Core.InitsUpdatesComm Proof Time-Lapse */
+
+.f5-nav {
+  gap: 0.75rem;
+}
+
+.f5-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 180px;
+  min-width: 160px;
+}
+
+.f5-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--rule);
+  outline: none;
+  cursor: pointer;
+}
+
+.f5-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border: 1px solid var(--bg);
+  box-shadow: var(--glow);
+  cursor: pointer;
+}
+
+.f5-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border: 1px solid var(--bg);
+  border-radius: 0;
+  box-shadow: var(--glow);
+  cursor: pointer;
+}
+
+.f5-steps {
+  flex-wrap: wrap;
+}
+
+.f5-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Telemetry bar */
+.f5-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .f5-telemetry {
+    grid-template-columns: 1fr;
+  }
+}
+
+.f5-metric {
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  padding: 0.6rem 0.75rem;
+}
+
+.f5-metric-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.f5-metric-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+.f5-metric-val {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--amber-bright);
+  text-shadow: var(--glow);
+}
+
+.f5-meter {
+  height: 7px;
+  background: var(--hl);
+  border: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.f5-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  box-shadow: var(--glow);
+  transition: width 0.25s ease-out;
+}
+
+.f5-meter-score {
+  background: var(--amber-bright);
+}
+
+.f5-metric-delta {
+  font-size: 0.72rem;
+  color: var(--amber-mid);
+}
+
+.f5-metric-delta.is-ref {
+  color: var(--dim);
+}
+
+/* Note bar */
+.f5-note-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+  border: 1px solid var(--rule);
+  background: var(--hl);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.78rem;
+}
+
+.f5-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--amber-mid);
+  padding: 0.1rem 0.42rem;
+}
+
+.f5-note-text {
+  color: var(--ink);
+  flex: 1 1 260px;
+}
+
+.f5-lines-count {
+  font-size: 0.72rem;
+  color: var(--dim);
+}
+
+/* Lean 4 code viewer */
+.f5-code-wrap {
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  overflow-x: auto;
+  max-height: 540px;
+  overflow-y: auto;
+}
+
+.f5-code {
+  margin: 0;
+  padding: 0.65rem 0;
+  font-family: inherit;
+  font-size: 0.79rem;
+  line-height: 1.52;
+  tab-size: 2;
+}
+
+.f5-line {
+  display: grid;
+  grid-template-columns: 3.1rem 1fr;
+  padding: 0 0.75rem 0 0;
+}
+
+.f5-line:hover {
+  background: var(--amber-hi-bg);
+}
+
+.f5-ln {
+  user-select: none;
+  text-align: right;
+  padding-right: 0.85rem;
+  color: var(--dim);
+  border-right: 1px solid var(--rule);
+  margin-right: 0.85rem;
+}
+
+.f5-lc {
+  white-space: pre;
+}
+
+.lean-kw {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.lean-sym {
+  color: var(--amber-bright);
+}
+
+.lean-comment {
+  color: var(--dim);
+  font-style: italic;
+}

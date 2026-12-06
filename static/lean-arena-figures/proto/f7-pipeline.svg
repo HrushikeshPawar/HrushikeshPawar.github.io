@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="100%" height="auto" role="img" aria-label="Lean Arena 5-stage pipeline and 8-tool surface">
+  <style>
+    .svg-bg { fill: var(--bg, #120d05); }
+    .box { fill: var(--hl, #1b1408); stroke: var(--rule, #2e2412); stroke-width: 1.5; }
+    .box-accent { fill: var(--hl, #1b1408); stroke: var(--accent, #ffb347); stroke-width: 1.75; }
+    .box-soft { fill: var(--bg, #120d05); stroke: var(--rule, #2e2412); stroke-width: 1.25; }
+    .t-title { fill: var(--accent, #ffb347); font-family: 'Monaspace Neon', ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; }
+    .t-bright { fill: var(--amber-bright, #ffd085); font-family: 'Monaspace Neon', ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; }
+    .t-ink { fill: var(--ink, #e6c391); font-family: 'Monaspace Neon', ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; }
+    .t-dim { fill: var(--dim, #8f7347); font-family: 'Monaspace Neon', ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; }
+    .t-num { fill: var(--bg, #120d05); font-family: 'Monaspace Neon', ui-monospace, Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; }
+    .badge { fill: var(--accent, #ffb347); }
+    .wire { stroke: var(--dim, #8f7347); stroke-width: 1.5; fill: none; }
+    .wire-accent { stroke: var(--accent, #ffb347); stroke-width: 1.75; fill: none; }
+    .wire-dash { stroke: var(--rule, #2e2412); stroke-width: 1.25; stroke-dasharray: 4 3; fill: none; }
+    .interactive { cursor: pointer; }
+    .interactive:hover .box,
+    .interactive:hover .box-accent,
+    .interactive:hover .box-soft { stroke: var(--amber-bright, #ffd085); }
+    .interactive.is-active .box,
+    .interactive.is-active .box-accent,
+    .interactive.is-active .box-soft { stroke: var(--amber-bright, #ffd085); stroke-width: 2.25; fill: var(--bg, #120d05); }
+  </style>
+
+  <defs>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--dim, #8f7347)" />
+    </marker>
+    <marker id="arrow-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--accent, #ffb347)" />
+    </marker>
+  </defs>
+
+  <rect class="svg-bg" x="0" y="0" width="960" height="360" rx="4" />
+
+  <!-- Header label -->
+  <text class="t-dim" x="24" y="28">PIPELINE · 5 DETERMINISTIC STAGES + 8-TOOL ARENA SURFACE</text>
+  <line x1="24" y1="38" x2="936" y2="38" stroke="var(--rule, #2e2412)" stroke-width="1" />
+
+  <!-- Stage 1: Problem -->
+  <g class="interactive" data-stage="s1" tabindex="0">
+    <rect class="box" x="24" y="58" width="154" height="114" rx="4" />
+    <rect class="badge" x="34" y="68" width="22" height="18" rx="2" />
+    <text class="t-num" x="45" y="81" text-anchor="middle">1</text>
+    <text class="t-title" x="64" y="81">Problem</text>
+    <text class="t-ink" x="34" y="104">Raw Lean 4 file</text>
+    <text class="t-dim" x="34" y="122">Theorem statement</text>
+    <text class="t-dim" x="34" y="138">+ baseline proof</text>
+    <text class="t-dim" x="34" y="156">No hints / no priors</text>
+  </g>
+
+  <line class="wire" x1="178" y1="115" x2="204" y2="115" marker-end="url(#arrow-dim)" />
+
+  <!-- Stage 2: Lean Context + Profile -->
+  <g class="interactive" data-stage="s2" tabindex="0">
+    <rect class="box" x="206" y="58" width="166" height="114" rx="4" />
+    <rect class="badge" x="216" y="68" width="22" height="18" rx="2" />
+    <text class="t-num" x="227" y="81" text-anchor="middle">2</text>
+    <text class="t-title" x="246" y="81">Lean Context</text>
+    <text class="t-bright" x="216" y="104">+ Profile</text>
+    <text class="t-dim" x="216" y="122">AST &amp; goal state</text>
+    <text class="t-dim" x="216" y="138">Per-step tokens, HB</text>
+    <text class="t-dim" x="216" y="156">Exact scoring rule</text>
+  </g>
+
+  <line class="wire" x1="372" y1="115" x2="398" y2="115" marker-end="url(#arrow-dim)" />
+
+  <!-- Stage 3: 40k Certified Packet -->
+  <g class="interactive" data-stage="s3" tabindex="0">
+    <rect class="box-accent" x="400" y="58" width="166" height="114" rx="4" />
+    <rect class="badge" x="410" y="68" width="22" height="18" rx="2" />
+    <text class="t-num" x="421" y="81" text-anchor="middle">3</text>
+    <text class="t-title" x="440" y="81">40k Certified</text>
+    <text class="t-bright" x="410" y="104">Packet</text>
+    <text class="t-dim" x="410" y="122">Bounded ≤40k chars</text>
+    <text class="t-dim" x="410" y="138">Lemma sigs + prices</text>
+    <text class="t-dim" x="410" y="156">14-check gate pass</text>
+  </g>
+
+  <line class="wire-accent" x1="566" y1="115" x2="592" y2="115" marker-end="url(#arrow-acc)" />
+
+  <!-- Stage 4: arena run (Sol + 5 DeepSeek) -->
+  <g class="interactive" data-stage="s4" tabindex="0">
+    <rect class="box-accent" x="594" y="58" width="176" height="114" rx="4" />
+    <rect class="badge" x="604" y="68" width="22" height="18" rx="2" />
+    <text class="t-num" x="615" y="81" text-anchor="middle">4</text>
+    <text class="t-title" x="634" y="81">arena run</text>
+    <text class="t-bright" x="604" y="104">Sol + 5 DeepSeek</text>
+    <text class="t-dim" x="604" y="122">Shared graph &amp; ledger</text>
+    <text class="t-dim" x="604" y="138">Warm Lean service</text>
+    <text class="t-dim" x="604" y="156">$2.50 settled cap</text>
+  </g>
+
+  <line class="wire-accent" x1="770" y1="115" x2="788" y2="115" marker-end="url(#arrow-acc)" />
+
+  <!-- Stage 5: arena submit (Cold Gate) -->
+  <g class="interactive" data-stage="s5" tabindex="0">
+    <rect class="box" x="790" y="58" width="146" height="114" rx="4" />
+    <rect class="badge" x="800" y="68" width="22" height="18" rx="2" />
+    <text class="t-num" x="811" y="81" text-anchor="middle">5</text>
+    <text class="t-title" x="830" y="81">arena submit</text>
+    <text class="t-bright" x="800" y="104">Cold Gate</text>
+    <text class="t-dim" x="800" y="122">Fresh Lean cold run</text>
+    <text class="t-dim" x="800" y="138">Zero sorry / axiom</text>
+    <text class="t-dim" x="800" y="156">Exact score lock</text>
+  </g>
+
+  <!-- Connector from Stage 4 down to Tool Surface -->
+  <path class="wire-dash" d="M 682 172 L 682 204" />
+  <line class="wire-dash" x1="80" y1="204" x2="880" y2="204" />
+
+  <text class="t-dim" x="24" y="226">8-TOOL ARENA SURFACE (CALLED BY SOL &amp; WORKERS DURING STAGE 4)</text>
+
+  <!-- 8 tool chips in 2x4 or 1x8 row -->
+  <!-- Row of 8 chips across x=24..936 (each width=106, gap=9) -->
+  <g class="interactive" data-tool="compile" tabindex="0">
+    <rect class="box-soft" x="24" y="242" width="106" height="66" rx="3" />
+    <text class="t-bright" x="77" y="266" text-anchor="middle">compile</text>
+    <text class="t-dim" x="77" y="284" text-anchor="middle">warm check</text>
+    <text class="t-dim" x="77" y="298" text-anchor="middle">tok / hb / err</text>
+  </g>
+
+  <g class="interactive" data-tool="goal" tabindex="0">
+    <rect class="box-soft" x="139" y="242" width="106" height="66" rx="3" />
+    <text class="t-bright" x="192" y="266" text-anchor="middle">goal</text>
+    <text class="t-dim" x="192" y="284" text-anchor="middle">tactic state</text>
+    <text class="t-dim" x="192" y="298" text-anchor="middle">line / col</text>
+  </g>
+
+  <g class="interactive" data-tool="search" tabindex="0">
+    <rect class="box-soft" x="254" y="242" width="106" height="66" rx="3" />
+    <text class="t-bright" x="307" y="266" text-anchor="middle">search</text>
+    <text class="t-dim" x="307" y="284" text-anchor="middle">Mathlib +</text>
+    <text class="t-dim" x="307" y="298" text-anchor="middle">local lemmas</text>
+  </g>
+
+  <g class="interactive" data-tool="read" tabindex="0">
+    <rect class="box-soft" x="369" y="242" width="106" height="66" rx="3" />
+    <text class="t-bright" x="422" y="266" text-anchor="middle">read</text>
+    <text class="t-dim" x="422" y="284" text-anchor="middle">slice source</text>
+    <text class="t-dim" x="422" y="298" text-anchor="middle">or candidate</text>
+  </g>
+
+  <g class="interactive" data-tool="diagnose" tabindex="0">
+    <rect class="box-soft" x="484" y="242" width="106" height="66" rx="3" />
+    <text class="t-bright" x="537" y="266" text-anchor="middle">diagnose</text>
+    <text class="t-dim" x="537" y="284" text-anchor="middle">per-tactic</text>
+    <text class="t-dim" x="537" y="298" text-anchor="middle">cost &amp; hot</text>
+  </g>
+
+  <g class="interactive" data-tool="ideas" tabindex="0">
+    <rect class="box-soft" x="599" y="242" width="106" height="66" rx="3" />
+    <text class="t-bright" x="652" y="266" text-anchor="middle">ideas</text>
+    <text class="t-dim" x="652" y="284" text-anchor="middle">shared board</text>
+    <text class="t-dim" x="652" y="298" text-anchor="middle">post / claim</text>
+  </g>
+
+  <g class="interactive" data-tool="patterns" tabindex="0">
+    <rect class="box-soft" x="714" y="242" width="106" height="66" rx="3" />
+    <text class="t-bright" x="767" y="266" text-anchor="middle">patterns</text>
+    <text class="t-dim" x="767" y="284" text-anchor="middle">27 strategy</text>
+    <text class="t-dim" x="767" y="298" text-anchor="middle">cards</text>
+  </g>
+
+  <g class="interactive" data-tool="run" tabindex="0">
+    <rect class="box-soft" x="829" y="242" width="107" height="66" rx="3" />
+    <text class="t-bright" x="882" y="266" text-anchor="middle">run</text>
+    <text class="t-dim" x="882" y="284" text-anchor="middle">Python / AST</text>
+    <text class="t-dim" x="882" y="298" text-anchor="middle">code mode</text>
+  </g>
+
+  <text class="t-dim" x="24" y="338">Click any stage (1–5) or tool chip to inspect inputs, measurements, and return payload.</text>
+</svg>

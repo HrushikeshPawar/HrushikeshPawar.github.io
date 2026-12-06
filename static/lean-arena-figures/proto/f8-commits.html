@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F8 · 33-day commit timeline &amp; milestones</title>
+  <link rel="stylesheet" href="amber-tokens.css">
+  <link rel="stylesheet" href="f8-commits.css">
+</head>
+<body>
+  <div class="fig-wrap">
+    <header class="fig-head">
+      <div>
+        <h1 class="fig-title">F8 · 33-day build &amp; campaign commit timeline</h1>
+        <p class="fig-sub num">2026-10-03 → 2026-11-04 · 893 commits in git log (888 through campaign after Day 0)</p>
+      </div>
+      <div class="fig-ctl" role="group" aria-label="Theme">
+        <button type="button" class="ap-btn" data-theme-btn="dark" aria-pressed="true">Dark</button>
+        <button type="button" class="ap-btn" data-theme-btn="light" aria-pressed="false">Light</button>
+        <button type="button" class="ap-btn" id="crt-toggle" aria-pressed="false">CRT</button>
+      </div>
+    </header>
+
+    <div class="ap-controls">
+      <div class="ap-grp" id="milestone-bar" aria-label="Milestones">
+        <span class="ap-lbl">Milestones:</span>
+      </div>
+      <div class="ap-grp f8-legend" aria-label="Intensity legend">
+        <span class="ap-lbl">Intensity:</span>
+        <span class="f8-swatch f8-q0" title="0 commits">0</span>
+        <span class="f8-swatch f8-q1" title="1–15 commits">1–15</span>
+        <span class="f8-swatch f8-q2" title="16–35 commits">16–35</span>
+        <span class="f8-swatch f8-q3" title="36–65 commits">36–65</span>
+        <span class="f8-swatch f8-q4" title="66+ commits">66+</span>
+      </div>
+    </div>
+
+    <div class="ap-stage f8-stage">
+      <div id="chart" role="img" aria-label="33-day commit intensity bar chart and calendar strip from 2026-10-03 to 2026-11-04"></div>
+      <div class="ap-tip" id="tip" role="tooltip"></div>
+    </div>
+
+    <section class="ap-detail f8-detail" id="detail" aria-live="polite"></section>
+
+    <p class="ap-caption">
+      Hover any day or milestone pin for exact counts; click to lock the day card below. Source: <code>../data/f8-commits.json</code>.
+    </p>
+  </div>
+
+  <script src="vendor/d3.v7.9.0.min.js"></script>
+  <script src="f8-commits.js"></script>
+  <script src="embed-bridge.js"></script>
+</body>
+</html>

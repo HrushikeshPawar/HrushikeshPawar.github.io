@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F6 · Context Packet Before/After</title>
+<link rel="stylesheet" href="amber-tokens.css">
+<link rel="stylesheet" href="f6-packet.css">
+</head>
+<body>
+<div class="fig-wrap">
+  <header class="fig-head">
+    <div>
+      <h1 class="fig-title">F6 · Context Packet Before / After</h1>
+      <p class="fig-sub">luna-blank (810 chars) vs. putnam_1988_a2 v10 certified packet (340 lines · 39,790 chars)</p>
+    </div>
+    <div class="fig-ctl" role="group" aria-label="Display theme">
+      <button type="button" class="ap-btn" id="btn-dark" aria-pressed="true">Dark</button>
+      <button type="button" class="ap-btn" id="btn-light" aria-pressed="false">Light</button>
+      <button type="button" class="ap-btn" id="btn-crt" aria-pressed="false">CRT</button>
+    </div>
+  </header>
+
+  <div class="f6-grid">
+    <!-- Left Pane: luna-blank -->
+    <section class="ap-stage f6-pane f6-pane-left" aria-label="Before: luna-blank prompt">
+      <div class="f6-pane-head">
+        <div>
+          <h2 class="f6-pane-title" id="blank-title">luna-blank (4 Oct)</h2>
+          <p class="f6-pane-meta num" id="blank-meta">810 chars · no proof, no scoring rule, no step prices</p>
+        </div>
+        <span class="f6-tag f6-tag-warn">BEFORE</span>
+      </div>
+
+      <div class="f6-missing-bar" aria-label="Missing information in luna-blank">
+        <span class="f6-miss-pill">0 proof lines</span>
+        <span class="f6-miss-pill">0 scoring rules</span>
+        <span class="f6-miss-pill">0 step prices</span>
+        <span class="f6-miss-pill">0 pinned versions</span>
+      </div>
+
+      <div class="f6-scroll f6-blank-body" id="blank-body" tabindex="0"></div>
+    </section>
+
+    <!-- Right Pane: v10 Certified Packet -->
+    <section class="ap-stage f6-pane f6-pane-right" aria-label="After: v10 certified packet">
+      <div class="f6-pane-head">
+        <div>
+          <h2 class="f6-pane-title" id="v10-title">putnam_1988_a2 (v10)</h2>
+          <p class="f6-pane-meta num" id="v10-meta">340 lines · 39,790 chars (excerpt: lines 1–97)</p>
+        </div>
+        <span class="f6-tag f6-tag-ok">AFTER · v10</span>
+      </div>
+
+      <div class="f6-lens-bar" role="group" aria-label="Measurement Lens" id="lens-bar">
+        <span class="ap-lbl">Measurement Lens:</span>
+      </div>
+
+      <div class="f6-callout" id="lens-callout" aria-live="polite"></div>
+
+      <div class="f6-scroll f6-packet-body" id="v10-body" tabindex="0"></div>
+    </section>
+  </div>
+
+  <p class="ap-caption">
+    Select a Measurement Lens chip above the v10 packet to highlight the exact lines that eliminated guesswork for the proving agent.
+  </p>
+</div>
+<script src="f6-packet.js"></script>
+  <script src="embed-bridge.js"></script>
+</body>
+</html>

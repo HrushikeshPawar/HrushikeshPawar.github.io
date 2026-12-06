@@ -1,0 +1,231 @@
+/* F4 Exchange-Rate Explorer — Amber Phosphor figure styles */
+
+.f4-count {
+  font-size: 0.74rem;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+#f4-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.f4-axis text {
+  fill: var(--dim);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.f4-axis path,
+.f4-axis line {
+  stroke: var(--rule);
+}
+
+.f4-grid line {
+  stroke: var(--rule);
+  stroke-dasharray: 2, 3;
+  opacity: 0.55;
+}
+
+.f4-grid path {
+  display: none;
+}
+
+.f4-axis-title {
+  fill: var(--dim);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.f4-iso-line {
+  stroke: var(--amber-muted);
+  stroke-width: 1.1;
+  stroke-dasharray: 5, 4;
+  opacity: 0.65;
+}
+
+.f4-iso-lbl {
+  fill: var(--amber-muted);
+  font-family: inherit;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.f4-dot {
+  cursor: pointer;
+  transition: opacity 0.14s ease;
+}
+
+.f4-dot.is-dimmed {
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.f4-dot-halo {
+  fill: none;
+  stroke: var(--amber-bright);
+  stroke-width: 1.6;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.f4-dot.is-selected .f4-dot-halo {
+  opacity: 1;
+}
+
+.f4-hero-leader {
+  stroke: var(--amber-mid);
+  stroke-width: 1;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.f4-hero-box {
+  fill: var(--bg);
+  stroke: var(--amber-muted);
+  stroke-width: 1;
+  opacity: 0.94;
+}
+
+.f4-hero-text {
+  fill: var(--amber-bright);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.f4-hero-group.is-dimmed {
+  opacity: 0.14;
+}
+
+/* Trade-off Simulator */
+.f4-sim-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.f4-sim-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--amber-muted);
+}
+
+.f4-sim-name {
+  margin: 0.1rem 0 0.15rem;
+  font-size: 0.92rem;
+  color: var(--accent);
+  word-break: break-word;
+}
+
+.f4-sim-meta {
+  font-size: 0.74rem;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.f4-sim-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 780px) {
+  .f4-sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.f4-ctrl-card,
+.f4-result-card {
+  border: 1px solid var(--rule);
+  background: var(--card-bg);
+  padding: 0.6rem 0.75rem;
+}
+
+.f4-ctrl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.f4-ctrl-top label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.f4-num-in {
+  width: 108px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.76rem;
+  padding: 0.2rem 0.4rem;
+  text-align: right;
+}
+
+.f4-num-in:focus {
+  outline: 1px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.f4-range {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.f4-ctrl-sub {
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--dim);
+}
+
+.f4-result-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.f4-result-lbl {
+  font-size: 0.7rem;
+  color: var(--dim);
+  margin-bottom: 0.25rem;
+}
+
+.f4-result-val {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+.f4-result-val.is-pos {
+  color: var(--amber-bright);
+}
+
+.f4-result-val.is-neg {
+  color: var(--amber-err);
+  text-shadow: none;
+}
+
+.f4-result-rate {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--dim);
+}

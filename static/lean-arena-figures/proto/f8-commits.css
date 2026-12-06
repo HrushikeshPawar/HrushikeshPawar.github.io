@@ -1,0 +1,212 @@
+/* ==========================================================================
+   F8 · 33-day commit timeline & milestones
+   Layered on amber-tokens.css
+   ========================================================================== */
+
+.f8-stage {
+  padding: 0.75rem 0.75rem 0.55rem;
+  overflow-x: auto;
+}
+
+#chart svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+}
+
+.f8-legend {
+  font-size: 0.7rem;
+  color: var(--dim);
+}
+
+.f8-swatch {
+  display: inline-block;
+  padding: 0.12rem 0.42rem;
+  border: 1px solid var(--rule);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.f8-q0 { background: var(--bg); color: var(--dim); }
+.f8-q1 { background: var(--amber-faint); color: var(--ink); }
+.f8-q2 { background: var(--amber-muted); color: var(--bg); }
+.f8-q3 { background: var(--amber-mid); color: var(--bg); }
+.f8-q4 { background: var(--accent); color: var(--bg); font-weight: 700; }
+
+/* SVG styling using Amber Phosphor CSS variables */
+.f8-grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.f8-axis-line {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.f8-axis-lbl {
+  fill: var(--dim);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.f8-pin-stem {
+  stroke: var(--accent);
+  stroke-width: 1.25;
+  stroke-dasharray: 2 2;
+}
+
+.f8-pin-dot {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+
+.f8-pin-pill {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 1.25;
+  cursor: pointer;
+}
+
+.f8-pin-text {
+  fill: var(--amber-bright);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.f8-pin-group.is-selected .f8-pin-pill {
+  fill: var(--accent);
+}
+
+.f8-pin-group.is-selected .f8-pin-text {
+  fill: var(--bg);
+}
+
+.f8-bar {
+  stroke: var(--bg);
+  stroke-width: 1;
+  transition: opacity 0.1s;
+}
+
+.f8-bar.is-zero {
+  fill: var(--hl);
+  stroke: var(--rule);
+}
+
+.f8-cell {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.f8-day-col {
+  cursor: pointer;
+}
+
+.f8-day-col:hover .f8-bar,
+.f8-day-col:hover .f8-cell {
+  stroke: var(--amber-bright);
+  stroke-width: 1.5;
+}
+
+.f8-day-col.is-selected .f8-bar,
+.f8-day-col.is-selected .f8-cell {
+  stroke: var(--amber-bright);
+  stroke-width: 2;
+}
+
+.f8-day-hit {
+  fill: transparent;
+}
+
+.f8-detail {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.f8-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.4rem;
+}
+
+.f8-detail-date {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+.f8-detail-badge {
+  font-size: 0.72rem;
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--accent);
+  background: var(--amber-hi-bg);
+  color: var(--amber-bright);
+  font-weight: 700;
+}
+
+.f8-detail-badge.is-plain {
+  border-color: var(--rule);
+  background: var(--bg);
+  color: var(--dim);
+  font-weight: 400;
+}
+
+.f8-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.5rem;
+}
+
+.f8-stat {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 0.45rem 0.6rem;
+}
+
+.f8-stat-k {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.f8-stat-v {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--amber-bright);
+  margin-top: 0.12rem;
+}
+
+.f8-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+.f8-note.is-empty {
+  color: var(--dim);
+}
+
+code {
+  font-family: inherit;
+  color: var(--amber-bright);
+  background: var(--hl);
+  padding: 0.05rem 0.28rem;
+  border: 1px solid var(--rule);
+  font-size: 0.74rem;
+}

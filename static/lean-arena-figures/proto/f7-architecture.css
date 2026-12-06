@@ -1,0 +1,115 @@
+/* ==========================================================================
+   F7 · Lean Arena architecture & one-ledger team
+   Layered on amber-tokens.css
+   ========================================================================== */
+
+.f7-stage {
+  padding: 0.65rem;
+  overflow: hidden;
+}
+
+.f7-stage svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.f7-loading {
+  margin: 2rem 0;
+  text-align: center;
+  color: var(--dim);
+  font-size: 0.82rem;
+}
+
+.f7-svg-link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.f7-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.f7-chip-bar .ap-lbl {
+  margin-right: 0.25rem;
+}
+
+.f7-detail {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.f7-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.4rem;
+}
+
+.f7-detail-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+.f7-detail-kind {
+  font-size: 0.7rem;
+  color: var(--dim);
+  border: 1px solid var(--rule);
+  padding: 0.1rem 0.45rem;
+  background: var(--bg);
+}
+
+.f7-detail-summary {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+
+.f7-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.15rem;
+}
+
+.f7-kv {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 0.45rem 0.6rem;
+}
+
+.f7-kv-k {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.18rem;
+}
+
+.f7-kv-v {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--amber-bright);
+  line-height: 1.45;
+}
+
+code {
+  font-family: inherit;
+  color: var(--amber-bright);
+  background: var(--hl);
+  padding: 0.05rem 0.28rem;
+  border: 1px solid var(--rule);
+  font-size: 0.74rem;
+}

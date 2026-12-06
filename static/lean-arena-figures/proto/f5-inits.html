@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F5 · Core.InitsUpdatesComm Proof Time-Lapse</title>
+<link rel="stylesheet" href="amber-tokens.css">
+<link rel="stylesheet" href="f5-inits.css">
+</head>
+<body>
+<div class="fig-wrap">
+  <header class="fig-head">
+    <div>
+      <h1 class="fig-title">F5 · Core.InitsUpdatesComm Proof Time-Lapse</h1>
+      <p class="fig-sub" id="fig-sub">4 milestone stages · tokens, heartbeats, and score progression</p>
+    </div>
+    <div class="fig-ctl" role="group" aria-label="Display theme">
+      <button type="button" class="ap-btn" id="btn-dark" aria-pressed="true">Dark</button>
+      <button type="button" class="ap-btn" id="btn-light" aria-pressed="false">Light</button>
+      <button type="button" class="ap-btn" id="btn-crt" aria-pressed="false">CRT</button>
+    </div>
+  </header>
+
+  <div class="ap-controls f5-nav">
+    <div class="ap-grp" role="group" aria-label="Stage navigation">
+      <button type="button" class="ap-btn" id="btn-prev" title="Previous stage (Left Arrow)">&larr; Prev</button>
+      <button type="button" class="ap-btn" id="btn-next" title="Next stage (Right Arrow)">Next &rarr;</button>
+    </div>
+    <div class="f5-slider-wrap">
+      <label class="ap-lbl" for="stage-slider">Timeline</label>
+      <input type="range" id="stage-slider" class="f5-slider" min="0" max="3" step="1" value="0" aria-label="Proof milestone stage">
+    </div>
+    <div class="ap-grp f5-steps" id="stage-steps" role="tablist" aria-label="Proof milestones"></div>
+  </div>
+
+  <section class="ap-stage f5-stage">
+    <div class="f5-telemetry" id="telemetry" aria-live="polite">
+      <div class="f5-metric">
+        <div class="f5-metric-head">
+          <span class="f5-metric-label">Tokens</span>
+          <span class="f5-metric-val num" id="val-tokens">—</span>
+        </div>
+        <div class="f5-meter" role="progressbar" aria-labelledby="val-tokens">
+          <div class="f5-meter-fill" id="bar-tokens"></div>
+        </div>
+        <div class="f5-metric-delta num" id="delta-tokens">—</div>
+      </div>
+
+      <div class="f5-metric">
+        <div class="f5-metric-head">
+          <span class="f5-metric-label">Heartbeats</span>
+          <span class="f5-metric-val num" id="val-hb">—</span>
+        </div>
+        <div class="f5-meter" role="progressbar" aria-labelledby="val-hb">
+          <div class="f5-meter-fill" id="bar-hb"></div>
+        </div>
+        <div class="f5-metric-delta num" id="delta-hb">—</div>
+      </div>
+
+      <div class="f5-metric">
+        <div class="f5-metric-head">
+          <span class="f5-metric-label">Score</span>
+          <span class="f5-metric-val num" id="val-score">—</span>
+        </div>
+        <div class="f5-meter" role="progressbar" aria-labelledby="val-score">
+          <div class="f5-meter-fill f5-meter-score" id="bar-score"></div>
+        </div>
+        <div class="f5-metric-delta num" id="delta-score">—</div>
+      </div>
+    </div>
+
+    <div class="f5-note-bar" id="note-bar">
+      <span class="f5-badge num" id="stage-date">—</span>
+      <span class="f5-note-text" id="stage-note">Loading stage data…</span>
+      <span class="f5-lines-count num" id="stage-lines">—</span>
+    </div>
+
+    <div class="f5-code-wrap">
+      <pre class="f5-code" id="code-view" tabindex="0" aria-label="Lean 4 proof code"></pre>
+    </div>
+  </section>
+
+  <p class="ap-caption">
+    Use the milestone buttons, slider, or Left/Right arrow keys to step from the 224-token reference proof to the 64-token final submission.
+  </p>
+</div>
+<script src="f5-inits.js"></script>
+  <script src="embed-bridge.js"></script>
+</body>
+</html>
